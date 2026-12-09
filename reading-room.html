@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ฝึก TOEIC Reading แบบจับเวลา 20 ชุด พร้อมเฉลยทุกข้อ">
+<meta name="description" content="ฝึก TOEIC Reading แบบจับเวลา 40 ชุด พร้อมเฉลยทุกข้อและชุดบทอ่านยาว">
 <title>Reading Room — TOEIC Reading Practice</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#19243c;--soft:#556079;--line:#e3e5f0;--bg:#f6f7fc;--accent:#5042cd;--dark:#1c2050;--tint:#f0eeff;color:var(--ink);background:var(--bg);font-family:Inter,"Leelawadee UI",system-ui,sans-serif}
@@ -15,8 +15,9 @@ body{margin:0} button,a,input{font:inherit} button{cursor:pointer} button:disabl
 .panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;min-width:0}.examhead{z-index:2;position:sticky;top:0;background:#f6f7fcf5;padding:12px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.examtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:10px;font-weight:760;color:var(--dark);font-variant-numeric:tabular-nums;font-size:20px}.timer.urgent{color:#a52037;background:#fff0f3}.examgrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:18px;margin:18px auto 30px;align-items:start}.maincol{display:grid;gap:13px;min-width:0}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.tabs{display:flex;flex-wrap:wrap;gap:7px}.btn{min-height:40px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:7px 12px;font-weight:650;font-size:14px}.btn:hover:not(:disabled){border-color:#8e81e0}.primary,.current{background:var(--accent);border-color:var(--accent);color:white}.quiet{border-color:transparent;background:transparent}.qhead{margin-bottom:12px}.qtitle{font-weight:690;font-size:19px;line-height:1.5;margin:0 0 14px}.choices{display:grid;gap:8px}.option{display:flex;align-items:center;gap:10px;text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--ink);line-height:1.45;width:100%}.option:hover{border-color:#8375df}.option.selected{background:var(--tint);border-color:var(--accent)}.letter{flex:none;display:grid;place-items:center;width:29px;height:29px;background:#f0f1f8;border-radius:7px;font-size:13px;font-weight:720}.selected .letter{background:var(--accent);color:white}.questionnav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
 .map{position:sticky;top:85px}.map summary,.review summary{cursor:pointer;font-weight:750}.numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.num{border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);min-height:32px;padding:0;font-size:12px}.num.answered{background:var(--tint);color:#3d30af}.num.flagged{border-color:#af6818;box-shadow:inset 0 -3px #efb25c}.num.here{outline:2px solid var(--accent);outline-offset:-2px;font-weight:800}.maphead{margin:10px 0 4px;color:var(--soft);font-size:13px}.legend{font-size:13px;color:var(--soft);margin:8px 0}.passage{line-height:1.65}.passage article+article{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}.passage h3{line-height:1.4;font-size:17px;margin-bottom:6px}.passage p{white-space:pre-line;overflow-wrap:anywhere}.blank{border-radius:4px;background:var(--tint);padding:2px 4px;color:#3d30af}.blank.here{background:var(--accent);color:white}.passage .eyebrow{margin-bottom:4px}
 .result{max-width:850px;margin:26px auto}.result>.panel{margin-bottom:13px}.score{font-size:57px;font-weight:800;letter-spacing:-.07em;color:var(--accent);line-height:1.1;margin:8px 0}.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.breakdown div{border:1px solid var(--line);border-radius:9px;padding:9px;font-size:14px}.review details{border-top:1px solid var(--line);padding:12px 0}.review details p{margin:8px 0}.correct{color:#166242}.incorrect{color:#9b2330}.review .passage{background:var(--bg);padding:12px;border-radius:10px;margin:10px 0}
-dialog{width:min(480px,calc(100% - 30px));border:1px solid var(--line);border-radius:16px;padding:23px;color:var(--ink);box-shadow:0 20px 70px #14133355}dialog::backdrop{background:#1715398a}dialog p{margin:10px 0 18px}dialog form{display:flex;justify-content:flex-end;gap:8px}#warning{background:#fff3d6;padding:8px 15px;color:#624311;text-align:center}
+.jump-link{color:var(--accent);font-weight:650}.reading-nav{display:none}#exam-passage,#question-panel{scroll-margin-top:95px}@media(max-width:1000px){.reading-nav{display:block}}dialog{width:min(480px,calc(100% - 30px));border:1px solid var(--line);border-radius:16px;padding:23px;color:var(--ink);box-shadow:0 20px 70px #14133355}dialog::backdrop{background:#1715398a}dialog p{margin:10px 0 18px}dialog form{display:flex;justify-content:flex-end;gap:8px}#warning{background:#fff3d6;padding:8px 15px;color:#624311;text-align:center}
 @media(max-width:1000px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.wrap{width:calc(100% - 28px)}.hero{margin-top:16px;padding:24px;min-height:220px}.top .wrap{min-height:59px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.set,.panel{padding:13px}.sectionhead{align-items:start;flex-direction:column;margin-top:22px}.examgrid{grid-template-columns:1fr;gap:10px}.map{position:static;grid-row:1}.numbers{grid-template-columns:repeat(10,minmax(0,1fr))}.examtop{gap:6px}.timer{font-size:17px;padding:7px}.questionnav .btn{padding:7px 9px}.section-name{font-size:12px}.hero:after{right:-270px}}@media(max-width:370px){.cards{gap:8px}.numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.brand{font-size:16px}}
+.study-plan{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none}.study-plan li{display:flex;align-items:start;justify-content:space-between;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px}.study-plan h3{font-size:16px;margin-bottom:3px}.study-plan .btn{flex:none}@media(max-width:560px){.study-plan li{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -148,6 +149,177 @@ grammar.push(
  ["The sales team had to ___ its weekly target after discovering an error in the {org} forecast.","revise|attract|permit|lend","‘Revise’ means change a target in light of corrected information."]
 );
 
+const longCases = [
+ ["architectural salvage|Lintel Exchange|Eastmere|salvage technicians|door handles","Building materials find a second market",
+ "When a nearby school replaced its classroom doors, Lintel Exchange offered to collect the old fixtures. The demolition contractor had planned to sell them together as scrap, but many were still suitable for repair projects. A volunteer first photographed each handle beside a ruler. Three customers who had previously called the shop about matching hardware agreed to test the new photo catalog.",
+ "The team discovered that dimensions alone were insufficient. Some handles opened only from the left, and several of the photographs concealed that distinction. Technicians added a second image showing each handle from the side and recorded its direction. Customers can now reserve a fixture for two days, which gives them time to check measurements before traveling. The shop will publish its first monthly report after the reservations have been in use for six weeks.",
+ [["What was the contractor originally going to do?","Sell the fixtures as scrap.|Donate every door to the school.|Repair the handles on site.|Photograph replacement fixtures."],["Why did technicians add a second photograph?","The first image did not always show how the handle opened.|Customers needed to identify the school.|The ruler obscured the price label.|The supplier had requested color photographs."],["What can customers do during a reservation?","Check their measurements before visiting.|Borrow a handle for six weeks.|Request a custom direction.|Have the doors installed for free."],["What is scheduled after six weeks?","Publication of a report|Collection of another set of doors|Launch of the photo catalog|An increase in the reservation fee"]]],
+ ["rail catering|Platform Pantry|Kingsmere|kitchen coordinators|meal trays","A different approach to late departures",
+ "Platform Pantry used to load every catered train fifteen minutes before the published departure. That policy worked well on direct routes, where the crew boarded at the station where the food was prepared. On connecting services, however, late arrivals sometimes left prepared meals on the platform longer than expected. An internal review found that the largest delays all occurred on services that changed crews.",
+ "Under a trial at Kingsmere, the dispatcher sends an alert when the incoming crew is within five minutes of the station. The kitchen then releases the trays, which are packed and labeled in advance. The process adds a short wait for station staff but reduces the time the trays spend outside the kitchen. Direct routes keep the previous routine. If the pilot is extended, the next station will be selected according to how frequently its trains change crews.",
+ [["Which services experienced the largest delays?","Services involving a crew change|Trains carrying no food|All direct routes|Services leaving in the early morning"],["What triggers the kitchen to release a shipment?","A message from the dispatcher|A request from a passenger|A scheduled fifteen-minute reminder|A call from a supplier"],["What additional step did the kitchen introduce?","Waiting for a crew proximity alert|Changing the meal labels after loading|Packing meals after the train arrives|Calling each passenger before departure"],["What will influence the choice of the next trial site?","How often trains change crews there|How early the kitchen staff arrive|How many trays fit in its kitchen|How much meal orders cost"]]],
+ ["textile recycling|Thread Forward|Redwick|sorting assistants|fabric samples","A sorting rule gets a closer look",
+ "For its first year, Thread Forward separated donated textiles by color. The resulting boxes were easy to display, yet local makers increasingly asked for materials with a particular amount of stretch. Shop assistants often had to empty several boxes to help one customer, and unsorted donations began to accumulate behind the counter.",
+ "The new intake process puts fiber content and stretch ahead of color. Fabric without a reliable label goes into a separate section where customers can examine it in person. The website lists only groups that staff can describe accurately. When a tailor requested a large batch for a workshop, the team prepared a range of small samples instead of promising that all pieces in a box would behave alike. After the workshop, the tailor agreed to help staff write product descriptions in language familiar to home sewers.",
+ [["Why did the original method create more work?","Customers often asked for a property other than color.|Donors refused to sort by color.|Boxes were too large for the display.|The website charged for extra entries."],["Where can customers examine fabric with uncertain fiber content?","In a separate section of the shop|At the tailor's workshop only|In the donation storage area|In the online catalog only"],["What did staff provide for the workshop request?","A selection of small samples|A single box of identical fabric|New labels for sewing machines|A cash refund"],["How will the tailor contribute?","By helping write product descriptions|By collecting all future donations|By teaching staff to dye fabric|By taking over the website"]]],
+ ["commercial photography|Shutter Lane|Dunhurst|studio coordinators|sample prints","A catalog that fits the products",
+ "A homeware retailer hired Shutter Lane to update its online catalog when customers reported that a popular vase looked much larger on screen than it did at home. The existing photographs were technically sharp, but the items had been photographed individually against a seamless background. Product dimensions appeared in a separate tab that many shoppers never opened.",
+ "The studio proposed adding one image with a familiar object for scale while retaining the clean original image. To test this approach, the first batch included twelve household products with different dimensions. The retailer tracked questions sent to customer service rather than judging the trial solely by sales, because two items were on promotion during the trial. Staff discovered that pairing the smallest products with a standard postcard was clearer than photographing them next to hands of different sizes. The next shoot will use the same postcard throughout.",
+ [["What problem prompted the catalog update?","A product appeared larger than customers expected.|The photographs were out of focus.|The dimensions had been removed from the site.|A retailer requested portrait photography."],["What did the studio propose keeping?","The original clean product image|The old dimensions for every item|The same promotions|The customer service questionnaire"],["Why did staff track inquiries instead of relying solely on sales?","Promotions could affect sales figures.|The products were unavailable online.|Customer sales data had been deleted.|Shoppers had to buy all twelve products together."],["What will the studio use in the next shoot?","The same standard postcard|A different hand for every product|A ruler supplied by each customer|A new seamless background for each item"]]],
+ ["farm equipment rental|Fieldshare Rentals|Moorhaven|equipment mechanics|safety kits","More time to return farm equipment",
+ "Fieldshare's morning reservations used to start immediately after equipment was due back from the previous borrower. The schedule seemed efficient on paper, but a late return could leave the mechanic with no inspection time. Several customers arrived to collect machinery and then had to wait while the staff checked it.",
+ "The depot now schedules forty-five minutes between bookings for powered equipment. Borrowers receive a reminder the evening before a return, along with a direct number to call if they expect to be late. Hand tools remain available on the older schedule because staff can inspect them at the front desk. After a month, the manager noted that the change had reduced the number of late pickups despite slightly reducing the number of appointments on paper. When the spring season begins, the depot will add an evening collection window rather than reduce the inspection interval.",
+ [["Why did some customers have to wait?","Staff needed time to inspect machinery.|The front desk had no reservation list.|Mechanics could inspect only hand tools.|Borrowers were arriving an hour early."],["Which items keep the old schedule?","Hand tools|All powered equipment|Only machines returned in the evening|All items reserved by phone"],["What happened after the trial began?","Fewer pickups started late.|The number of scheduled appointments rose.|Customers stopped receiving reminders.|Mechanics moved their inspections outdoors."],["What will the depot add in spring?","A collection window in the evening|A smaller inspection interval|An extra charge for hand tools|A new repair workshop"]]],
+ ["municipal archives|Oak Ledger Archive|Bellford|archive assistants|document sleeves","Reading room access without extra handling",
+ "The Oak Ledger Archive holds property maps that are too large to scan on its ordinary equipment. A request for one of these maps previously meant moving it across the building on a flat cart. Repeated trips took staff away from the reading room and occasionally disturbed nearby researchers. Hiring outside scanning services for the entire collection would have exceeded the year's budget.",
+ "The archive instead began with the forty maps requested most frequently. Each selected map was photographed in several overlapping sections, and the sections were combined to produce one searchable image. Readers can view those images before deciding whether the original is necessary. Appointments to examine originals are still available on Wednesdays so that staff can group the cart movements. The archive will keep a record of requests for maps outside the first forty. That list will determine which items are digitized in the next round.",
+ [["Why did the archive start with only some maps?","Scanning the full collection externally was too expensive.|Only forty maps remained in the archive.|Readers could not search existing images.|All maps were already small enough to scan."],["How were the selected maps captured?","In overlapping photographs|As sound recordings|With everyday flatbed scanners|By redrawing them manually"],["Why are original-map appointments grouped on Wednesdays?","Staff can consolidate cart movements.|The images are unavailable on that day.|Researchers requested a weekly holiday.|The outside scanner visits every Wednesday."],["How will the next maps be chosen?","By reviewing requests for maps not yet digitized|By age alone|By selecting only the smallest maps|By copying the same forty again"]]],
+ ["event accessibility|Open Seat Events|Marleigh|venue stewards|access cards","Better information before the show",
+ "Open Seat Events received favorable reviews for the way its staff assisted visitors inside the venue. Most complaints concerned the trip from the street to the auditorium instead. The venue's website described the main entrance as accessible, but it omitted the fact that the drop-off space was on a different street and that visitors using the side entrance needed to press a call button.",
+ "The company asked a small group of first-time visitors to follow the website directions while a staff member took notes. Many could find the correct building but did not recognize the side entrance. The revised page includes a photograph from the passenger drop-off area and gives the exact words displayed above the call button. The customer service team will count requests for arrival directions over the next eight weeks. If the same questions continue, the team will test a short video with captions.",
+ [["What did the website originally omit?","The location of the drop-off space|The address of the building|The price of admission|The start time of the show"],["Who helped staff test the directions?","First-time visitors|The ticket printing company|Venue performers|The people who designed the auditorium"],["What does the revised page include?","A photograph taken from the drop-off area|A list of nearby restaurants|A video tour with captions|A complete performance schedule"],["When might the team try a video?","If visitors keep asking the same questions|As soon as a show sells out|Before the revised page goes live|When the call button is relocated"]]],
+ ["cold-chain delivery|North Ice Transit|Haltham|route planners|insulated boxes","The route plan changes with the weather",
+ "North Ice Transit delivers chilled orders to small shops across Haltham. Its shortest route passes through a valley where morning fog can delay drivers for almost an hour. On clear days, that route is still the fastest. A manager noticed that sending every vehicle along the longer ridge road throughout the winter would waste both time and fuel.",
+ "The operations team introduced a decision point at 6:15 A.M. A dispatcher checks local visibility reports before releasing the vehicles. When visibility in the valley is low, drivers carrying orders for shops that open early take the ridge road first. Vehicles with later deliveries can wait for a clearer report. The team also records the time stock remains in each vehicle. Fuel usage was originally going to be the only measure of the trial, but the temperature records convinced the manager to include product quality in the final assessment.",
+ [["Why is the valley route sometimes unsuitable?","Fog can delay drivers.|The road can only be used in summer.|Early shops are closed there.|Ridge drivers have priority over valley drivers."],["What happens at 6:15 A.M.?","Visibility reports are reviewed.|All shop orders are delivered.|Drivers must return to the depot.|Fuel costs are sent to customers."],["Which vehicles use the ridge road first in poor visibility?","Vehicles with early deliveries|Vehicles that need more fuel|Vehicles awaiting new stock|Vehicles returning empty"],["What did the manager add to the evaluation?","Product quality|The number of shop employees|Winter road construction costs|The size of the depot"]]],
+ ["workplace translation|Margin Languages|Whitmere|language reviewers|style guides","A translation guide created from corrections",
+ "Margin Languages once asked clients to approve a glossary before any translation began. The early approval saved time on technical terms, but discussion about tone had to wait until the client saw several pages of finished work. If the client wanted a less formal style, a whole batch sometimes needed another review.",
+ "For new clients, the agency now sends a short sample with two tone options before translating the first batch. It also highlights phrases that might need different wording in a user manual and in sales material. Reviewers add the client's choices to a guide that every translator on the account can use. The agency has kept the original glossary approval step because the sample is too short to expose every technical term. The first guide is updated after one month to reflect corrections that clients have made during normal work.",
+ [["What caused entire batches to need additional review?","A late change in the desired tone|Errors in the client's sales figures|Lack of access to the user manual|A request for a new target language"],["What is sent before the first batch?","A sample with two styles|A final invoice|A list of all translators|A full marketing brochure"],["Why is glossary approval still required?","A short sample does not contain every technical term.|The guide is only for the client.|The glossary defines which reviewer gets paid.|The agency no longer highlights difficult phrases."],["What informs the first update to the guide?","Corrections made during regular work|The agency's monthly sales targets|A change in translator availability|A public survey about style"]]],
+ ["coastal conservation|Tideline Partnership|Saltwick|survey coordinators|field notebooks","A survey that can move with the tide",
+ "The Tideline Partnership monitors plants along a public walkway. Volunteers used to walk the whole route in one morning, recording every visible patch. At high tide, a short part of the route often disappeared under water. Some observers left the relevant boxes blank while others marked them as having no plants, making comparisons across months difficult.",
+ "The revised method divides the walk into four sections and asks observers to mark any area they cannot safely reach as unobserved. The coordinator revisits that section at the next suitable low tide. The volunteer form also has space for a photograph taken from a fixed marker, which helps someone returning later find the correct patch. Reports will show which sections were observed on separate days. The group will run the new method for two survey cycles before combining its results with measurements from an adjacent site.",
+ [["What made past survey records difficult to compare?","Volunteers recorded inaccessible sections in different ways.|All forms had the same boxes.|The route changed location every month.|Volunteers surveyed only at low tide."],["How should an inaccessible area be recorded now?","As unobserved|As empty|As already visited|As a different section"],["How does a photograph help?","It helps a later observer locate the same patch.|It measures the exact height of the tide.|It replaces all written records.|It warns visitors when the walkway is closed."],["When will the group combine results with a nearby site?","After testing the method for two survey cycles|Immediately after taking the first photograph|Before changing the observer form|Once every volunteer completes training"]]],
+ ["lunch delivery|Noon Parcel|Fernwick|meal coordinators|reusable containers","Collection bins change the return rate",
+ "Noon Parcel asked office customers to hand reusable lunch containers back to the next delivery driver. The approach worked in buildings where reception held the containers, but less well when orders went directly to staff on different floors. Drivers could not linger in lobbies to collect individual returns without delaying the next delivery.",
+ "During a pilot, three buildings placed an insulated return bin near the elevator most people used. Reception notified the driver only when the bin was nearly full. Returns rose even though the daily lunch order count did not change. One building could not place a bin in its lobby because the elevator hall was too narrow. Its office manager instead moved the bin beside the staff break room and arranged for the facilities team to bring it downstairs at noon. The service will publish both layouts as options for new clients.",
+ [["Why could drivers not wait for individual returns?","Later deliveries would be delayed.|Receptions refused to store any containers.|Drivers were charged for using elevators.|The bins had to be kept empty."],["What happened during the pilot?","More containers were returned.|Fewer lunches were ordered every day.|Drivers stopped entering all buildings.|The fee for lunch increased."],["Why did one building put its bin near the break room?","The elevator hall was too narrow.|The driver refused to enter the lobby.|The elevator had stopped working.|The order count had doubled."],["What will be shown to prospective clients?","Two options for locating the bins|A proposal to abolish the bins|A list of menus for the next year|A charge for each container returned"]]],
+ ["tool repair|Second Turn Workshop|Lowden|repair advisors|replacement screws","An evening for simple repairs",
+ "Second Turn Workshop used to accept any small household tool at its monthly repair evening. Staff could often fix a loose handle immediately, but visitors sometimes brought devices that required specialist parts and more than one visit. Those longer jobs took up spaces that could have been used for quick repairs.",
+ "The workshop now asks visitors to submit a photograph and short description before booking. A repair advisor either offers a place at the evening or refers the item to a daytime assessment. Anyone referred during the pilot will receive the assessment at no charge. Rather than measuring only the number of completed repairs, the coordinator also tracks how often advice lets someone continue using a tool safely until it can be fixed. To make the process available to residents without internet access, the library accepts printed photographs and forwards them once a week.",
+ [["What problem occurred under the previous booking system?","Lengthy work used places intended for simpler repairs.|Visitors were unable to bring loose handles.|Advisors had to charge for every repair.|The workshop closed before the scheduled start."],["What happens after an advisor sees an item needs longer work?","The visitor may be referred for a daytime assessment.|The item is thrown away.|The visitor is offered a second tool for free.|A repair is guaranteed that evening."],["What additional outcome does the coordinator track?","Whether advice allows safe temporary use|Whether printed photos are in color|How often residents visit the library|How much a new tool costs online"],["How can someone without internet access apply?","Provide a printed photograph at the library.|Call a tool manufacturer.|Book through a delivery driver.|Attend the evening without contacting staff."]]],
+ ["independent bookselling|Pagewell Books|Eastwick|stock assistants|reading journals","Why the bookstore moved its collection shelf",
+ "Half of Pagewell Books' online orders are collected in person. The collection shelf used to sit behind the main register, so people who had already paid joined the same line as shoppers waiting to purchase books. One Saturday morning, a staff member counted several customers leaving the line without collecting their orders.",
+ "The shop moved online collections to a small desk beside the travel section, where a sign asks customers to show their order confirmation. During quieter periods the desk remains closed, and orders can still be collected at the register. The website shows which hours the separate desk operates, and the collection email points to that information rather than repeating a timetable that changes during the holidays. After two weekends, the owner noticed that staff at the main register had more time to answer questions about books. The trial will run until the holiday schedule ends.",
+ [["Why were some customers leaving empty-handed?","They were waiting in the shared checkout line.|They had ordered out-of-stock books.|The collection shelf was outdoors.|Staff refused to accept online payments."],["What is shown at the new desk?","An order confirmation|A payment card statement|A travel ticket|A bookstore membership form"],["Why is the email linked to the website schedule?","The hours can change during holidays.|The register does not issue email receipts.|The website is used to reserve travel books only.|The new desk requires an online payment."],["What benefit did the owner notice for register staff?","They had more time to answer questions.|They worked fewer weekend hours.|They sold only online orders.|They stopped assisting walk-in visitors."]]],
+ ["audio equipment hire|Echo Hire|Merebridge|sound technicians|microphone stands","A clearer record of equipment damage",
+ "Echo Hire rents sound equipment to companies that use temporary meeting rooms. Renters used to sign a checklist at pickup and another at return. The checklists recorded whether each item was present, but they said little about its condition. When a speaker arrived back with a scratched case, staff often could not determine when the scratch had occurred.",
+ "Now a technician takes a photograph at pickup if an item already shows visible wear. The images stay with the reservation until the deposit is returned. New damage is recorded on a separate page that the customer can review before leaving the counter. The change was intended to reduce confusion rather than increase charges. The owner discovered that it also helped supervisors identify models with cases that marked easily. When the next order goes to the supplier, supervisors will compare the cost of replacement cases with the cost of a more durable model.",
+ [["What was missing from the older checklists?","Details about the condition of items|The number of items present|The signature of the renter|The address of the hire company"],["When does the technician take a photograph at pickup?","If equipment already shows wear|For every customer who asks for a discount|Only after a deposit is returned|Whenever a meeting room is moved"],["What unexpected benefit did the owner identify?","The records revealed models prone to marks.|More people paid with cash.|The rate of equipment loss doubled.|Technicians could perform all checks by phone."],["What will supervisors compare before the next order?","The cost of cases and the cost of a sturdier model|The prices of meeting rooms at different sites|The length of rentals and the amount of tax|The dates on two previous orders"]]],
+ ["urban tree care|Canopy Service|Brookmere|field inspectors|tree guards","Replacing complaint lists with a route plan",
+ "The Canopy Service manages young street trees throughout Brookmere. Inspectors previously carried a daily list sorted by the time a resident had reported a problem. This made earlier reports easy to identify, but a team might visit the same street twice during one shift. Meanwhile, a broken guard near a busy intersection could be listed below a cosmetic complaint on a quiet road.",
+ "The revised list separates urgent safety concerns from routine requests. Inspectors respond to the urgent cases first and then group the other visits by street. When a resident reports a routine issue, the reply now includes the week in which the team expects to visit. Staff still keep the original timestamp so older requests do not remain open indefinitely. During the first month, the number of streets visited per shift rose. The manager will also track repeat visits before deciding whether the route plan should become permanent.",
+ [["What was a drawback of the previous list?","A crew could visit the same street twice in one shift.|Inspectors could not identify early reports.|All problems were treated as urgent.|Residents could report only broken guards."],["How are routine visits grouped now?","By street|By tree species|By resident surname|By guard size"],["Why is the original timestamp kept?","To prevent older requests from being left open indefinitely|To decide on the price of a replacement guard|To find where the inspector parked|To let residents remove prior requests"],["What will be measured before a permanent decision?","Repeat visits|The height of every street tree|The number of residents at intersections|The cost of newspaper advertising"]]],
+ ["bicycle tourism|Trailpost Tours|Longmere|tour coordinators|route cards","A choice about the final section",
+ "Trailpost Tours redesigned an afternoon ride after several guests said that its final hill was much harder than the route description suggested. The guide could previously slow the group down, but anyone who wanted to skip the hill had to wait alone for the minibus and missed the last viewpoint.",
+ "Guests now choose between the original hill route and a shorter route beside the canal. Both groups end at the visitor center, where the tour company has arranged access to a viewing platform. At the lunch stop, the guide explains the two options and checks who wants to take each one. There is no need to decide when buying a ticket, since people may wish to see how they feel after the morning section. The company hired a second guide for busy dates. It will use guest feedback to decide whether the same format would work on a neighboring route.",
+ [["What prompted the redesign?","The final hill was harder than described.|The minibus was too small for luggage.|The visitor center stopped offering tickets.|The canal path became much steeper."],["What is shared by both options?","The ending location|The final hill|The lunch menu selected when booking|The exact distance traveled"],["When can guests choose the route?","At the lunch stop|Only when buying a ticket|After returning the bicycle|One day before the tour"],["What did Trailpost change for busy dates?","It added a second guide.|It removed the viewing platform.|It canceled the canal option.|It reduced the time available for lunch."]]],
+ ["office planting|Inside Leaf|Kingswell|plant care technicians|planter liners","Plants that suit the actual workspace",
+ "Inside Leaf recommended plants based on window direction and the amount of space shown on an office floor plan. At a recent installation, several plants were placed along a west-facing window that was shaded by blinds throughout the afternoon. Another pot blocked access to a socket used by the cleaning staff. The plan itself was accurate, but it did not show how people used the room.",
+ "New proposals now include a short visit during a normal working day. Technicians ask which blinds are usually open and which surfaces need to stay clear. If the client works from home most days, its facilities contact can submit photographs instead, provided that the images show the room in the morning and afternoon. After the first month, a technician revisits each new location to check the placement of the pots. Such a move is included in the initial fee if the plants can stay in the same room.",
+ [["Why was the plan alone insufficient?","It did not explain how the room was used.|It gave the wrong window direction.|It showed entirely different furniture.|It was prepared for a different customer."],["When does the company normally visit before proposing plants?","During a regular workday|After the office has permanently closed|Only at sunset|After the pots have been delivered"],["What must replacement photographs show?","The workspace at two times of day|The outside of the building only|A technician checking the pots|The floor plan beside each socket"],["When is a pot move included in the initial fee?","When it stays in the same room|Only if the original plant has died|Whenever it moves to another branch|Only before the first site visit"]]],
+ ["community radio|Signal House Radio|Parkmere|production assistants|headsets","A studio slot for new presenters",
+ "Signal House Radio wanted to increase the number of programs produced by local residents. New volunteers were allowed to observe broadcasts, but opportunities to practice operating the console were rare. Established teams had reserved nearly every evening slot, and the studio was used to record public notices during the day.",
+ "The station set aside an hour on Saturday for pairs of new volunteers to record a short interview. An experienced producer checks the sound but leaves timing and editing to the pair. The practice recordings are kept private unless the volunteers choose to share them with a training group. Rather than promising each pair a regular show, the coordinator invites them to submit one idea for a short segment that could fit an existing program. The first pairs have proposed interviews about local businesses and updates on street improvements. The station will review those ideas at its editorial meeting next month.",
+ [["What opportunity was limited for new volunteers?","Practicing with the studio console|Listening to the station at home|Observing any live program|Attending a public event in town"],["Which duty is handled by the experienced producer?","Checking the sound|Timing the entire interview|Editing every recording|Selecting all interview subjects"],["What are volunteers invited to propose?","A segment for an existing show|A schedule for a new daily station|A required fee for training|A replacement for the editorial meeting"],["What happens to recordings by default?","They are kept private.|They are broadcast that afternoon.|They are sent to local businesses.|They are played at every training session."]]],
+ ["market stall management|Crosslane Market|Oldmere|market stewards|display racks","A different location for the busiest stalls",
+ "The Crosslane Market assigned returning vendors the same position each week. Over time, popular stalls attracted lines that stretched into the neighboring booths. The narrowest aisle was also where the most popular baked goods were sold. Two vendors said they had lost customers who could not reach their displays.",
+ "Instead of redesigning the whole market, the organizer offered the busiest vendors stalls along a wider courtyard. The revised plan keeps related vendors close enough that shoppers can compare their products easily. Stalls that require an electrical outlet keep their allocations for now because only the original aisle has enough sockets. During the trial, stewards count the number of occasions when a queue blocks another booth. They also talk to vendors who stayed in the original aisle. A quieter aisle could still be a disadvantage if too few shoppers have a reason to walk through it.",
+ [["What caused complaints under the old plan?","Lines sometimes blocked neighboring stalls.|The market opened on different days each week.|Visitors could not compare similar products.|Returning vendors had to move every week."],["Where were busy stalls offered new places?","Along a wider courtyard|Inside the narrowest aisle|At a different town's market|Beside the electrical service room"],["Which vendors keep their current positions for now?","Those that require an electrical outlet|Those selling all baked goods|Those with the smallest displays|Those newly joining the market"],["Why do stewards consult vendors who stayed?","Reduced foot traffic could hurt them.|They need permission to remove electrical sockets.|Every remaining vendor has refused to open.|The new courtyard must stay empty."]]],
+ ["workplace bicycle parking|Spoke Desk|Southmere|site coordinators|locker keys","A parking policy for part-time commuters",
+ "Spoke Desk installed bicycle lockers for companies in a shared office building. The building originally assigned a locker to each employee who requested one. Lockers appeared fully reserved even though some were empty for days, especially when employees worked from home part of the week. Meanwhile, visitors attending meetings had to leave their bicycles outside.",
+ "The building now offers three types of access. Some lockers remain assigned to people who cycle every working day. The majority can be booked one day at a time through reception, and two are held for visitors. When a day reservation is not claimed by 10 A.M., reception can offer it to someone on the waiting list. The first review will examine whether the visitor lockers are used as well as how often employees cannot book a space. The building will adjust the number in each category before installing additional lockers.",
+ [["Why could reserved lockers be empty for days?","Some workers spent part of the week at home.|Locker keys were held by guests.|The building remained closed on weekdays.|Employees had to pay every time they parked."],["Who may keep a permanently assigned locker?","People who cycle to work every working day|Visitors attending a meeting|Anyone on the waiting list|Employees booking only one day"],["What happens after 10 A.M. to an unclaimed day reservation?","It can be offered to someone waiting.|It becomes permanently assigned to the original user.|The locker must remain empty until tomorrow.|The building converts it into storage."],["What will happen before more lockers are installed?","The allocation in each category will be adjusted.|Visitors will lose all access.|A second building will open.|The reception service will close."]]],
+];
+
+const extendedTopics = longCases.map(([topic])=>topic.split("|"));
+
+const featureClosings = [
+ "The catalog will also list the finish of each fixture, but staff will describe the appearance without claiming to know the original paint manufacturer. A customer who needs several matching handles can ask the shop to check stock before paying. The exchange hopes those requests will show which building materials are worth photographing next.",
+ "The dispatcher will continue to record times on paper if the station network is unavailable. The kitchen supervisor has asked drivers to report any confusion about the pickup point, since shared platforms can make different services hard to distinguish. The pilot report will include those observations alongside the measured loading times.",
+ "The first suppliers to hear about the change were community sewing groups, which sometimes donate surplus fabric after a class. They were asked to keep any labels that arrived with their purchases. Staff say that this small step could help keep more donations eligible for listing online without adding any extra testing at the shop.",
+ "The retailer will continue to show written dimensions because photographs may be cropped differently on smaller screens. Staff will check the new pages on both phones and desktop computers before adding the photographs to the remaining product listings. They will also check whether the change works for products that can be folded or adjusted.",
+ "Customers who need machinery for two consecutive days can still reserve it in one booking. Staff will remind these customers that an equipment problem should be reported as soon as it occurs. The repair team can sometimes arrange a replacement sooner if it knows about a fault before the machinery is returned.",
+ "While images can be searched by street name, addresses change over time. The archive has therefore kept older street names alongside current ones in its index. Readers who cannot locate a property can send the approximate year and a nearby landmark. Those details are often enough for a researcher to identify the relevant map.",
+ "The company has also asked its box office staff to check whether ticket buyers see the directions in their confirmation email. Some visitors buy several tickets at once and then forward them individually. A short link printed below each ticket's barcode should make the same arrival instructions available to everyone in the group.",
+ "The dispatcher posts the selected routes on a shared screen so the loading team can see which vehicles will leave first. A vehicle assigned to wait stays next to the loading area until its route is released. This prevents a driver from setting out before the temperature and visibility checks have both been recorded.",
+ "Account managers also note when a client prefers a term only in one country or for one audience. This helps visiting translators understand why an apparently inconsistent expression may be intentional. The guide distinguishes those exceptions from wording that should be used on every document within the same product line.",
+ "The coordinator has asked volunteers to photograph the patch before moving any loose material away from it. A fixed view makes it easier to distinguish a genuine change in plant coverage from a difference in camera angle. The group plans to include a brief demonstration of that technique at its next public volunteer meeting.",
+ "Building managers can order extra labels if a return bin serves several floors. The company provides a diagram showing which containers belong in the bins because other lunch suppliers use similar packaging. Containers accidentally left by another supplier are held temporarily at reception so that they can be returned to the right business.",
+ "The coordinator has reminded participants that a photograph cannot reveal every internal fault. If an item proves more complicated once opened, the advisor explains the next available option and writes it on the visitor's claim slip. This helps volunteers on another shift continue the discussion without asking the customer to start again.",
+ "Customers collecting several orders should tell the assistant before the first order is marked complete. The shop keeps parcels in order-number sequence rather than sorting them by the purchaser's name. For gifts, the shop sends the confirmation to the buyer, who can forward it to the person collecting the parcel.",
+ "New instructions at the counter ask customers to report any fault discovered during an event as soon as the item can be safely disconnected. Staff log those reports against the rental record. They may be able to send a substitute, although availability depends on what is already reserved for other customers.",
+ "The online form now asks residents to describe the nearest building or street sign as well as the tree itself. The office can often match that description to its location records before assigning the job. It still accepts telephone reports from people who need help describing the site, and reception adds the same information for callers.",
+ "Weather can affect either route, so guides still carry a plan for returning directly from the lunch stop. Guests are encouraged to mention any concern about their bicycle before the groups separate. A mechanic at the visitor center can check the equipment when everyone arrives, which also makes the bicycles easier to prepare for the following day.",
+ "The technicians explain watering arrangements to the facilities contact during the handover. Offices can nominate someone else to receive a copy of the instructions, which list the normal signs of underwatering and the number to call for assistance. Regular maintenance visits can be added if no one on site is available to look after the plants.",
+ "The station now keeps a list of standard questions that volunteers can use when a guest gives very short answers. Producers encourage the pairs to prepare their own opening question regardless. Interview topics may change during a recording, and volunteers are expected to check names and titles with their guests before they begin editing.",
+ "Stewards have marked a temporary path through the courtyard so that deliveries can reach the stalls before the public arrives. Vendors are asked to fold any empty crates and remove them from the path promptly. After opening time, goods can be brought in only by hand while shoppers are in the market.",
+ "Space for large cargo bicycles remains in the open rack beside the delivery entrance. Reception warns riders that this rack cannot be reserved through the locker system. The building manager will note whether those bicycles would benefit from a different form of security when the parking arrangements are reviewed.",
+];
+
+function featuredReading(index) {
+ const [, title, opening, development, items] = longCases[index];
+ const body = [opening,development,featureClosings[index]].join("\n\n");
+ return ["Feature article",title,body,items.map(([prompt,choices])=>{
+   const correct=choices.split("|")[0].replace(/[.!?]$/,"");
+   return [prompt,choices,"The article supports this choice: "+correct+"."];
+ })];
+}
+
+const singleNotes = [
+ "The renovation crew will begin by lifting the worn flooring near the usual waiting area. Staff will leave the old sign in place but cover the directory with a notice so that visitors know where to go. Anyone with a previously booked appointment should come at the scheduled time; the staff member issuing badges can contact the relevant department upon arrival.",
+ "The session is designed for people who have little familiarity with {service}. A member of the team will demonstrate the basic steps first, after which participants can try them independently. People who have attended before may join if spaces remain, but partners sharing a reservation should each register separately so the instructor can prepare the correct number of places.",
+ "The second entry was created when a staff member reprinted the delivery confirmation after changing the address format. The goods and quantities on both entries are identical. If your accounting software has already recorded the duplicate, enter the credit note against that record before closing this month's accounts. Please quote the credit note number in any correspondence about the adjustment.",
+ "09:13 Eli: I have the counter key from yesterday. I’ll leave it beside the sign-in sheet for you, Mei.\n09:15 Mei: Great. If a visitor asks about an appointment that isn’t on the list, I’ll call the person they came to see instead of sending them upstairs.\n09:17 Nora: That’s fine. Please leave any messages that aren’t urgent in my tray.",
+ "The research team was particularly interested in the answers people gave after visiting during the busiest part of the day. Staff offered customers the same opportunity to respond before and after the change, so the difference in participation was unlikely to come from a new invitation process. The team will compare the usefulness of responses before recommending the shorter format to other branches.",
+ "Please keep the same slides you prepared for the earlier program. The revised running order gives each presenter the same amount of speaking time, but the question period will be held after the final talk. Attendees will receive an update at registration. If you printed a personal copy of the program, please mark the change on it before traveling.",
+ "Do not place loose accessories directly in the container. Wrap each item separately so it does not move during transport. Check that the locking clips close without force. If several containers belong to the same booking, attach a return slip to each one, since staff may need to inspect them at different stations. Keep the booking email until the service desk confirms receipt.",
+ "Loan period: Two business days from pickup.\nLate return procedure: Contact the office before the due time if you need an extension. Extensions are subject to availability and must be confirmed in writing.\nCondition check: Please check the equipment at the counter with the attendant and report any visible damage before signing. Do not leave equipment at reception after hours.",
+ "Customers collecting several orders may pick them up on the same visit, provided that every order has been marked ready. If you have asked someone else to collect an order, forward the order number to that person. The counter is usually busiest near closing time. Customers with an unusually large order may call ahead so staff can prepare a cart.",
+ "Mentors should let recent hires bring their own questions rather than prepare a lecture for each meeting. Teams may use examples from previous work, but should remove customer names before sharing copies with a partner. A shared calendar will show the meeting dates. Inform the program coordinator if a meeting needs to be moved so that the schedule can be updated.",
+];
+
+const multiNotes = [
+ [
+ "The demonstration begins with a brief introduction, followed by a practical example led by two {staff}. Visitors can ask questions afterward. The welcome desk opens half an hour before the event. Anyone attending the demonstration who also wants a tour should ask about availability on arrival; tour groups leave at intervals and room is limited.",
+ "My colleague was going to arrive separately, so removing that reservation will not affect my plans. I already have my confirmation email and can show it when I check in. I would prefer a tour after the demonstration because I want to hear the full introduction. Please let me know if I need to bring anything else.",
+ ],[
+ "Purchasing instructions: List order reference {ref} on each carton and on the packing slip. Contact the receiving desk ahead of arrival if a vehicle cannot use the marked loading bay. Prices and quantities should match the order unless Purchasing confirms a change in writing. The receiving desk can accept arrivals during regular business hours.",
+ "We investigated whether another warehouse could transfer the missing goods, but the available stock there is already committed. If you choose the split shipment, there is no extra delivery charge. Both packing slips will include the same order reference and show the quantity included in that delivery. Please reply before the afternoon dispatch cutoff.",
+ ],[
+ "The morning and afternoon workshops can be taken independently. Anyone attending both should register for them separately. Space in each room is limited so that instructors can address individual questions during the practice exercises. The training team will email the handouts after both workshops have finished.",
+ "Your confirmation will be checked at the desk near the entrance. If your plans change, please notify the training team before the day of the event so that we can offer your seat to an employee on the waiting list. A printed copy of this message is optional.",
+ "Inspectors will use the corridor beside the storeroom. Workshop attendees should follow the posted signs from reception and leave that corridor clear until the work is complete. The morning session remains in its original room. Staff will be available near the reception desk to answer questions about the change.",
+ ],[
+ "Bring the goods in packaging suitable for inspection. A service assistant must check the order number and record the condition of the items before processing the payment. Refunds typically appear on the original account within several business days. The counter can provide a written record of the return on request.",
+ "I still have the original box and can bring everything together. The delivery email gives the reference number above, but the finance team has asked me to keep a copy of the receipt with our monthly statement. I would prefer to finish the return this week so that we can close the purchase record.",
+ "Please show the attachment on paper or on your phone. The assistant can use either version to find the original sale. Staff at Central Avenue can process online returns in the same way as the usual counter. Entry to that site is through the doors beside the public parking area.",
+ ],[
+ "Setup volunteers will move lightweight equipment into the marked area before the public arrives. Information volunteers will explain our activities and direct visitors to the demonstration table. All volunteers should wear comfortable shoes. Personal bags can be kept under the large table behind the display if needed.",
+ "I expect to arrive in time for the afternoon shift and can stay until the fair closes. The board fits in a small bag, so I can carry it from the entrance without a cart. In case the weather changes, please tell me if the information booth will move indoors.",
+ "We will send the revised location to the whole crew if the outdoor area cannot be used. For now, the demonstration table is beside the information booth. Leave personal items behind the display and tell me before you leave at the end of your shift so that I can check the equipment back in.",
+ ],
+];
+
+const extendedMultiQuestions = [
+ [
+  [0,"What will visitors be able to do after the practical example?","Ask questions|Register a bicycle|Collect a fee refund|Book the demonstration online","The event listing puts the question period after the practical example."],
+  [1,"Why does Jules prefer a later tour?","To hear the complete introduction|To meet the colleague at the welcome desk|To avoid paying the tour fee|To return a borrowed bicycle","The email says Jules wants to stay for the full introduction."],
+ ],[
+  [2,"If the shipment is divided, what will both packing slips show?","The same order reference|The same number of units|A separate delivery charge|A different unit price","The order requires {ref} on each packing slip, and the supplier confirms both slips will use that reference."],
+  [0,"Why could the supplier not obtain the rest from another warehouse?","The stock there was promised to others.|The other warehouse was closed for repairs.|The goods there carried a higher unit price.|The carrier refused to use the loading bay.","The supplier investigated a transfer, but the other warehouse's stock was already committed."],
+ ],[
+  [3,"When will the training team send the workshop handouts?","After both workshops are over|As soon as each attendee registers|Just before the morning workshop|After the electrical inspection ends","The training calendar says handouts will be emailed after both workshops."],
+  [4,"What should Kay do if unable to attend?","Tell the training team in advance.|Leave a message with the inspectors.|Send the laptop to another employee.|Print a copy of the calendar.","The enrollment email asks Kay to notify the training team before event day so the seat can be reassigned."],
+ ],[
+  [0,"Why does Sam's finance team need the receipt?","To file it with the monthly statement|To open a new company card account|To replace a lost packaging slip|To estimate the price of a future order","Sam says the finance team needs a copy of the receipt for its monthly statement."],
+  [4,"What can Sam do without printing the attachment?","Show it on a phone at the counter.|Mail the return directly to the warehouse.|Request a refund without showing a receipt.|Ask a delivery driver to check the order.","The reply explicitly accepts a paper copy or a phone display at the counter."],
+ ],[
+  [0,"What should the information crew do during the fair?","Direct visitors to the demonstration table.|Carry equipment before the public arrives.|Issue staff parking permits.|Review applications for future events.","The announcement assigns visitor questions and directions to the information crew."],
+  [4,"What should Morgan do before leaving?","Tell Lia so the equipment can be checked in.|Print signs for the next crew.|Move the demonstration indoors.|Return the drink voucher to Gate B.","Lia asks Morgan to check out at the end of the shift so the equipment can be accounted for."],
+ ],
+];
+
 const multi = [
  [["Event listing|{org} open house|Join us at our {place} branch on {day} at {hour} for a demonstration of {service}. Reservations are free and cover the demonstration only. Optional tours can be booked at the welcome desk. Bicycles may be left behind the building.","Email|A question about my reservation|Hello, I booked two seats at the open house. My colleague cannot come, but I will still attend. Please release the other seat. I will be arriving by bicycle and would like to take a tour if one is available. — Jules Reed"],
   [["What is the main purpose of the event listing?","To invite people to a demonstration|To recruit tour guides|To advertise bicycles|To announce a move","The listing invites visitors to observe a demonstration."],["How many people does Jules originally book for?","Two|One|Three|Four","Jules says two seats were booked."],["Where can Jules leave the bicycle?","Behind the building|Across from the branch|Beside the reception desk|In the tour room","The listing designates the area behind the building."],["What should Jules do to arrange the additional activity mentioned in the email?","Ask at the welcome desk.|Make another demonstration reservation.|Call the original guest.|Pay online for a tour.","The additional activity is the tour, which is booked at the desk."],["Why did Jules write to {org}?","To give up one reserved place|To move both bookings to a different day|To make a complaint about fees|To find out when the branch opens","Jules asks staff to release the colleague’s seat."]]],
@@ -168,7 +340,8 @@ const partInfo = [
 ];
 
 function makeExam(set) {
- const [service, org, place, staff, item] = topics[set];
+ const extended = set >= topics.length;
+ const [service, org, place, staff, item] = (extended ? extendedTopics[set-topics.length] : topics[set]);
  const day = ["Monday","Tuesday","Wednesday","Thursday","Friday"][set % 5];
  const hour = ["9:30 A.M.","10:30 A.M.","11:15 A.M.","1:15 P.M.","2:30 P.M."][set % 5];
  const qty = 24 + 2 * set;
@@ -208,10 +381,26 @@ function makeExam(set) {
    items.forEach(([prompt,choices,explanation])=>add(7,prompt,choices,explanation,group));
  }
  single.forEach((_,index)=>{
-   const [type,title,body,items] = single[(index+set)%single.length];
-   addReading([[type,title,body]],items);
+   const variant = (index+set)%single.length;
+   const featured = extended && variant===9;
+   const [type,title,body,items] = featured ? featuredReading(set-topics.length) : single[variant];
+   const text = extended && !featured ? body+"\n\n"+singleNotes[variant] : body;
+   addReading([[type,title,text]],items);
  });
- multi.forEach(([docs,items])=>addReading(docs.map(doc=>doc.split("|")),items));
+ multi.forEach(([docs,items],groupIndex)=>{
+   const passages = docs.map((doc,docIndex)=>{
+     const [type,title,body] = doc.split("|");
+     const text = extended && groupIndex===4 ? body.replace("at {hour} to Gate B","at 2 P.M. to Gate B") : body;
+     return [type,title,extended ? text+"\n\n"+multiNotes[groupIndex][docIndex] : text];
+   });
+   const revisedItems = extended ? items.slice() : items;
+   if(extended) {
+     for(const [position,prompt,choices,reason] of extendedMultiQuestions[groupIndex]) {
+       revisedItems[position] = [prompt,choices,reason];
+     }
+   }
+   addReading(passages,revisedItems);
+ });
  return questions;
 }
 
@@ -220,13 +409,13 @@ const storageKey = "reading-room.attempts.v1";
 const alpha = "ABCD";
 const app = document.querySelector("#app");
 const dialog = document.querySelector("#confirm");
-const parts = partInfo.map(({part})=>part);
 const number = i => String(i+1).padStart(2,"0");
 let attempts = {};
 let active = null;
 let screen = "home";
 let questions = [];
 let reviewFilter = "all";
+let reviewPart = null;
 let mapOpen = !matchMedia("(max-width:720px)").matches;
 try { attempts = JSON.parse(localStorage.getItem(storageKey)) || {}; }
 catch { storageWarning(); }
@@ -248,6 +437,49 @@ function createAttempt(now) {
 function score(bank, attempt) {
  return {correct:bank.filter((q,i)=>q.answer===attempt.answers[i]).length, answered:attempt.answers.filter(a=>a!==null).length};
 }
+function summarizeParts(bank, attempt) {
+ return partInfo.map(({part,start,end})=>{
+   const items = bank.slice(start,end);
+   const correct = items.filter((q,i)=>q.answer===attempt.answers[start+i]).length;
+   const unanswered = attempt.answers.slice(start,end).filter(answer=>answer===null).length;
+   const total = end-start;
+   return {part,total,correct,unanswered,incorrect:total-correct-unanswered};
+ });
+}
+function studyPlan(bank, attempt, stats) {
+ const plan = [];
+ const blankParts = stats.filter(p=>p.unanswered>0).sort((a,b)=>b.unanswered-a.unanswered);
+ if(blankParts.length) {
+   const {part,unanswered}=blankParts[0];
+   const totalBlank=blankParts.reduce((total,p)=>total+p.unanswered,0);
+   plan.push({
+     title: attempt.outcome==="expired"?"ฝึกบริหารเวลาและเก็บข้อที่เว้น":"กลับมาฝึกข้อที่เว้น",
+     message: "เว้น "+totalBlank+" ข้อ โดย Part "+part+" เว้นมากที่สุด ("+unanswered+" ข้อ) " + (attempt.outcome==="expired"?"ลองจับเวลาเป็นช่วง ติดธงข้อที่ใช้เวลานานแล้วข้ามไปก่อน และกันช่วงท้ายไว้กลับมาเก็บข้อว่าง":"ลองอ่านโจทย์ที่เว้นอีกครั้งก่อนกดดูเฉลย แล้วจดว่าติดที่ใจความ คำศัพท์ หรือข้อมูลในบทอ่าน"),
+     part, filter:"blank"
+   });
+ }
+ const tips={
+   5:"ฝึกเติมประโยค 10 ข้อ ก่อนดูตัวเลือกให้ระบุว่าช่องว่างต้องการคำชนิดใด แล้วตรวจเรื่องรูปกริยา คำเชื่อม และคำที่ใช้คู่กันจากข้อที่พลาด",
+   6:"ฝึกอ่านอีเมลหรือประกาศทั้งฉบับก่อนเติมช่องว่าง อ่านอย่างน้อยหนึ่งประโยคก่อนและหลังช่องว่าง แล้วตรวจว่าคำตอบเข้ากับใจความและลำดับเหตุการณ์",
+   7:"ฝึกอ่านบทความหนึ่งเรื่อง จับใจความแต่ละย่อหน้า แล้วชี้ประโยคที่รองรับคำตอบก่อนเปิดเฉลย",
+ };
+ const reading = bank.slice(46);
+ const genres = [false,true].map(multiple=>{
+   const attempted=reading.filter((q,i)=>(q.group.docs.length>1)===multiple && attempt.answers[i+46]!==null);
+   const wrong=attempted.filter(q=>attempt.answers[q.number-101]!==q.answer).length;
+   return {wrong,rate:wrong/(attempted.length||1)};
+ });
+ if(genres[1].wrong && genres[1].rate>=genres[0].rate) {
+   tips[7]="ฝึกโจทย์ 2–3 เอกสาร จดว่าแต่ละฉบับให้ข้อมูลอะไร แล้วเทียบชื่อ วันเวลา หรือตัวเลขข้ามฉบับก่อนเลือกคำตอบ";
+ }
+ stats.filter(p=>p.incorrect>0).sort((a,b)=>
+   b.incorrect/(b.total-b.unanswered)-a.incorrect/(a.total-a.unanswered) || b.incorrect-a.incorrect
+ ).slice(0,2).forEach(({part,total,incorrect,unanswered})=>{
+   plan.push({title:"ทบทวน Part "+part,message:"ตอบผิด "+incorrect+" จาก "+(total-unanswered)+" ข้อที่ตอบในพาร์ตนี้ "+tips[part],part,filter:"wrong"});
+ });
+ if(!plan.length) plan.push({title:"ฝึกคงความแม่นยำ",message:"ตอบถูกครบทุกข้อในชุดนี้ ลองทำอีกชุดโดยจับเวลาเท่าเดิม แล้วเปรียบเทียบผลรายพาร์ต หากต้องการฝึกอ่านบทที่ยาวขึ้น ให้ลองชุด 21–40"});
+ return plan;
+}
 function expire(set, now=Date.now()) {
  const attempt = attempts[set];
  if (!attempt || attempt.outcome || now < attempt.deadline) return false;
@@ -263,27 +495,37 @@ function button(label,action,classes="",data="",disabled=false) {
 }
 function renderHome() {
  Object.keys(attempts).forEach(set=>expire(set));
- app.innerHTML = '<div class="wrap"><section class="hero"><div><div class="eyebrow">TOEIC Reading Practice</div><h1>Reading Room</h1><p>ฝึกอ่านภาษาอังกฤษในสถานการณ์ทำงาน พร้อมจับเวลาและดูเฉลยทุกข้อ</p><div class="signals"><span>20 ชุดฝึก</span><span>100 ข้อต่อชุด</span><span>75 นาที</span></div></div></section>'+
- '<div class="sectionhead"><h2>เลือกชุดข้อสอบ</h2><span class="muted">Part 5 · 30 ข้อ &nbsp; Part 6 · 16 ข้อ &nbsp; Part 7 · 54 ข้อ</span></div>'+
- '<section class="cards" aria-label="ชุดข้อสอบ">'+topics.map(([topic],i)=>{
+ function cards(list, offset) {
+ return list.map(([topic],index)=>{
+   const i = index+offset;
    const a = attempts[i];
    const result = a?.outcome ? score(makeExam(i),a) : null;
    const label = result ? "ดูผลสอบ" : a ? "ทำต่อ" : "เริ่มทำข้อสอบ";
    return '<button type="button" class="set" data-action="open" data-value="'+i+'"><span class="row"><span class="setno">SET '+number(i)+'</span><span class="status '+(result?'done':a?'active':'')+'">'+(result?result.correct+'/100 คะแนน':a?'กำลังทำ':'ยังไม่เริ่ม')+'</span></span><strong lang="en">'+e(topic)+'</strong><span class="action">'+label+'</span></button>';
- }).join("")+'</section><p class="footer">แบบฝึกภาษาอังกฤษแต่งใหม่สำหรับฝึกด้วยตนเอง · ระบบบันทึกคำตอบในเบราว์เซอร์นี้</p></div>';
+ }).join("");
+ }
+ app.innerHTML = '<div class="wrap"><section class="hero"><div><div class="eyebrow">TOEIC Reading Practice</div><h1>Reading Room</h1><p>ฝึกอ่านภาษาอังกฤษในสถานการณ์ทำงาน พร้อมจับเวลาและดูเฉลยทุกข้อ</p><div class="signals"><span>40 ชุดฝึก</span><span>100 ข้อต่อชุด</span><span>75 นาที</span></div></div></section>'+
+ '<div class="sectionhead"><h2>ชุด 1–20</h2><a class="jump-link" href="#extended-sets">ไปชุด 21–40 · บทอ่านยาว</a></div>'+
+ '<section class="cards" aria-label="ชุด 1–20">'+cards(topics,0)+'</section>'+
+ '<div class="sectionhead" id="extended-sets"><h2>ชุด 21–40 · บทอ่านยาว</h2><span class="muted">Part 7 · บทความและกลุ่มเอกสารหลายฉบับ</span></div>'+
+ '<section class="cards" aria-label="ชุด 21–40 บทอ่านยาว">'+cards(extendedTopics,topics.length)+'</section>'+
+ '<p class="footer">แบบฝึกภาษาอังกฤษแต่งใหม่สำหรับฝึกด้วยตนเอง · ระบบบันทึกคำตอบในเบราว์เซอร์นี้</p></div>';
 }
-function passage(group, current) {
+function passage(group, current, id="") {
  if (!group) return "";
- return '<section class="passage panel" lang="en" aria-label="Reading passages"><div class="eyebrow">Questions '+group.first+'–'+group.last+'</div>'+
+ return '<section '+(id?'id="'+id+'" tabindex="-1" ':'')+'class="passage panel" lang="en" aria-label="Reading passages"><div class="eyebrow">Questions '+group.first+'–'+group.last+'</div>'+
  group.docs.map(([type,title,body])=>'<article><div class="eyebrow">'+e(type)+'</div><h3>'+e(title)+'</h3><p>'+e(body).replace(/\[(\d{3})\]/g,(all,n)=>'<strong class="blank '+(Number(n)===current?'here':'')+'">'+all+'</strong>')+'</p></article>').join("")+'</section>';
 }
 function renderExam() {
  const a = attempts[active], i = a.position, q = questions[i], details = partInfo.find(p=>p.part===q.part);
+ const longReading = active>=topics.length && q.part===7;
  app.innerHTML = '<div class="examhead"><div class="wrap examtop"><div>'+button("ทุกชุด","home","quiet")+' <strong>Set '+number(active)+'</strong></div><div class="timer" aria-label="เวลาที่เหลือ"><span aria-hidden="true">◷</span><span id="clock"></span></div>'+
  button("ส่งข้อสอบ","submit","primary")+'</div></div><div class="wrap examgrid"><div class="maincol"><nav class="tabs" aria-label="เลือกพาร์ต">'+partInfo.map(p=>button("Part "+p.part,"jump",p.part===q.part?"current":"","data-value="+p.start+(p.part===q.part?' aria-current="true"':''))).join("")+'</nav><p class="muted" lang="en"><strong>'+details.name+'</strong> · '+details.directions+'</p>'+
- '<div class="'+(q.group?"split":"")+'">'+passage(q.group,q.number)+'<section class="panel" aria-label="คำถาม"><div class="row qhead"><span class="eyebrow">Question '+q.number+'</span>'+button(a.flags[i]?"⚑ ติดธงแล้ว":"⚐ ติดธง","flag",a.flags[i]?"current":"","aria-pressed="+a.flags[i])+'</div>'+
+ (longReading?'<nav class="reading-nav" aria-label="ตำแหน่งอ่าน"><button type="button" class="btn" data-action="locate" data-value="question-panel">ไปที่คำถาม</button></nav>':'')+
+ '<div class="'+(q.group?"split":"")+'">'+passage(q.group,q.number,"exam-passage")+'<section class="panel" id="question-panel" tabindex="-1" aria-label="คำถาม"><div class="row qhead"><span class="eyebrow">Question '+q.number+'</span>'+button(a.flags[i]?"⚑ ติดธงแล้ว":"⚐ ติดธง","flag",a.flags[i]?"current":"","aria-pressed="+a.flags[i])+'</div>'+
  '<h2 class="qtitle" id="question-title" tabindex="-1" lang="en">'+e(q.prompt)+'</h2><div class="choices" lang="en" aria-label="Answer choices">'+q.options.map((choice,index)=>'<button type="button" class="option '+(a.answers[i]===index?'selected':'')+'" data-choice="'+index+'" aria-pressed="'+(a.answers[i]===index)+'"><span class="letter">'+alpha[index]+'</span>'+e(choice)+'</button>').join("")+'</div>'+
- '<div class="questionnav">'+button("ข้อก่อนหน้า","jump","","data-value="+(i-1),i===0)+button("ล้างคำตอบ","clear","quiet","",a.answers[i]===null)+button("ข้อถัดไป","jump","primary","data-value="+(i+1),i===99)+'</div></section></div></div>'+
+ '<div class="questionnav">'+button("ข้อก่อนหน้า","jump","","data-value="+(i-1),i===0)+button("ล้างคำตอบ","clear","quiet","",a.answers[i]===null)+button("ข้อถัดไป","jump","primary","data-value="+(i+1),i===99)+'</div>'+
+ (longReading?'<div class="reading-nav">'+button("กลับไปที่บทอ่าน","locate","quiet","data-value=exam-passage")+'</div>':'')+'</section></div></div>'+
  '<details id="map" class="panel map" '+(mapOpen?'open':'')+'><summary>แผนผังข้อสอบ · '+a.answers.filter(x=>x!==null).length+'/100</summary><p class="legend">สีม่วง = ตอบแล้ว · ขีดส้ม = ติดธง</p>'+partInfo.map(p=>'<div class="maphead">Part '+p.part+'</div><div class="numbers">'+questions.slice(p.start,p.end).map((item,j)=>{
    const n=p.start+j;
    return '<button type="button" class="num '+(a.answers[n]!==null?'answered ':'')+(a.flags[n]?'flagged ':'')+(n===i?'here':'')+'" data-action="jump" data-value="'+n+'" '+(n===i?'aria-current="step" ':'')+'aria-label="ข้อ '+item.number+(a.answers[n]!==null?' ตอบแล้ว':' ยังไม่ตอบ')+(a.flags[n]?' ติดธง':'')+'">'+item.number+'</button>';
@@ -293,11 +535,20 @@ function renderExam() {
 }
 function renderResult() {
  const a = attempts[active], result = score(questions,a);
- const matches = (q,i)=>reviewFilter==="all" || (reviewFilter==="missed" && a.answers[i]!==q.answer) || (reviewFilter==="flagged" && a.flags[i]);
+ const stats = summarizeParts(questions,a);
+ const plan = studyPlan(questions,a,stats);
+ const matches = (q,i)=>(reviewPart===null || q.part===reviewPart) && (
+   reviewFilter==="all" || (reviewFilter==="missed" && a.answers[i]!==q.answer) ||
+   (reviewFilter==="flagged" && a.flags[i]) || (reviewFilter==="blank" && a.answers[i]===null) ||
+   (reviewFilter==="wrong" && a.answers[i]!==null && a.answers[i]!==q.answer)
+ );
  app.innerHTML = '<div class="wrap"><div class="result"><section class="panel"><div class="row"><div class="eyebrow">Set '+number(active)+' · Score report</div>'+button("ทุกชุด","home","quiet")+'</div>'+
  '<h2>'+(a.outcome==="expired"?"หมดเวลา ระบบส่งข้อสอบแล้ว":"ส่งข้อสอบแล้ว")+'</h2><div class="score">'+result.correct+'<small style="font-size:.4em"> / 100</small></div>'+
- '<p class="muted">คะแนนดิบ · ตอบ '+result.answered+' ข้อ · เว้น '+(100-result.answered)+' ข้อ</p><div class="breakdown">'+partInfo.map(p=>'<div>Part '+p.part+'<br><strong>'+questions.slice(p.start,p.end).filter((q,i)=>q.answer===a.answers[p.start+i]).length+' / '+(p.end-p.start)+'</strong></div>').join("")+'</div>'+
- button("ทำชุดนี้อีกครั้ง","restart")+'</section><section class="panel review"><div class="sectionhead" style="margin-top:0"><h2>เฉลยและคำอธิบาย</h2><div class="tabs">'+[["all","ทุกข้อ"],["missed","ผิด / เว้น"],["flagged","ติดธง"]].map(([key,label])=>button(label,"filter",key===reviewFilter?"current":"","data-value="+key+" aria-pressed="+(key===reviewFilter))).join("")+'</div></div>'+
+ '<p class="muted">คะแนนดิบ · ตอบ '+result.answered+' ข้อ · เว้น '+(100-result.answered)+' ข้อ</p><div class="breakdown">'+stats.map(p=>'<div>Part '+p.part+'<br><strong>'+p.correct+' / '+p.total+'</strong><br><span class="muted">ผิด '+p.incorrect+' · เว้น '+p.unanswered+'</span></div>').join("")+'</div>'+
+ button("ทำชุดนี้อีกครั้ง","restart")+'</section><section class="panel"><h2>ควรฝึกอะไรต่อ</h2><ol class="study-plan">'+plan.map(item=>'<li><div><h3>'+item.title+'</h3><p class="muted">'+item.message+'</p></div>'+
+ (item.filter?button(item.filter==="blank"?"ดูข้อที่เว้น":"ดูข้อที่ตอบผิด","study","","data-value="+item.filter+" data-part="+item.part):"")+'</li>').join("")+
+ '</ol></section><section id="review" class="panel review" tabindex="-1"><div class="sectionhead" style="margin-top:0"><div><h2>เฉลยและคำอธิบาย</h2>'+
+ (reviewPart===null?"":'<p class="muted">Part '+reviewPart+' · '+(reviewFilter==="blank"?"ข้อที่เว้น":"ข้อที่ตอบผิด")+'</p>')+'</div><div class="tabs">'+[["all","ทุกข้อ"],["missed","ผิด / เว้น"],["flagged","ติดธง"]].map(([key,label])=>button(label,"filter",key===reviewFilter?"current":"","data-value="+key+" aria-pressed="+(key===reviewFilter))).join("")+'</div></div>'+
  (questions.map((q,i)=>{
    if(!matches(q,i)) return "";
    const selected=a.answers[i], correct=selected===q.answer;
@@ -319,6 +570,7 @@ function finish(outcome) {
  }
  if(dialog.open) dialog.close();
  reviewFilter="all";
+ reviewPart=null;
  screen="result";
  render();
  window.scrollTo(0,0);
@@ -346,6 +598,7 @@ function openSet(set, fresh=false) {
  if(fresh || !attempts[set]) {attempts[set]=createAttempt(Date.now());save(set);}
  expire(set);
  reviewFilter="all";
+ reviewPart=null;
  screen=attempts[set].outcome?"result":"exam";
  render();
  window.scrollTo(0,0);
@@ -376,9 +629,23 @@ document.addEventListener("click",event=>{
    ask("เริ่มทำชุดนี้ใหม่?","ผลสอบเดิมของชุดนี้จะถูกแทนที่ และระบบจะเริ่มจับเวลา 75 นาที","เริ่มใหม่",()=>openSet(set,true));return;
  }
  if(action==="filter") {
-   reviewFilter=value;renderResult();restoreFocus('[data-action="filter"][data-value="'+value+'"]');return;
+   reviewFilter=value;reviewPart=null;renderResult();restoreFocus('[data-action="filter"][data-value="'+value+'"]');return;
+ }
+ if(action==="study") {
+   reviewFilter=value;
+   reviewPart=Number(target.dataset.part);
+   renderResult();
+   document.getElementById("review")?.scrollIntoView({block:"start"});
+   restoreFocus("#review");
+   return;
  }
  if(!canEdit()) return;
+ if(action==="locate") {
+   const destination=document.getElementById(value);
+   destination?.scrollIntoView({block:"start"});
+   destination?.focus({preventScroll:true});
+   return;
+ }
  const a=attempts[active], index=a.position;
  if(action==="submit") {
    const unanswered=a.answers.filter(x=>x===null).length;
