@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ฝึก TOEIC Reading แบบจับเวลา 20 ชุด พร้อมเฉลยทุกข้อ">
+<title>Reading Room — TOEIC Reading Practice</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#19243c;--soft:#556079;--line:#e3e5f0;--bg:#f6f7fc;--accent:#5042cd;--dark:#1c2050;--tint:#f0eeff;color:var(--ink);background:var(--bg);font-family:Inter,"Leelawadee UI",system-ui,sans-serif}
+body{margin:0} button,a,input{font:inherit} button{cursor:pointer} button:disabled{opacity:.45;cursor:default} button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7566ee;outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 56px));margin:auto}.top{background:white;border-bottom:1px solid var(--line)}.top .wrap{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;letter-spacing:-.03em;font-weight:780;color:var(--ink);background:none;border:0;padding:0;text-align:left}.mark{display:grid;place-items:center;background:var(--accent);color:white;border-radius:10px;width:38px;height:38px}.mark svg{width:21px}.section-name{color:var(--soft);font-size:14px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#1a1e49,#302575 73%,#46349c);color:white;border-radius:23px;padding:43px 46px;margin-top:32px;min-height:267px;display:flex;align-items:center}.hero:after{content:"";z-index:-1;position:absolute;width:460px;height:460px;right:-102px;top:-89px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 23px,#b3a2ff36 24px 25px,transparent 26px 39px);mask-image:linear-gradient(120deg,transparent,#000 45%)}.hero .eyebrow{color:#d1caff}.eyebrow{font-size:13px;letter-spacing:.105em;text-transform:uppercase;font-weight:790;color:var(--accent)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,5vw,4.35rem);letter-spacing:-.065em;line-height:1.08;margin:12px 0 16px}.hero p{color:#eeeaff;line-height:1.65}.signals{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.signals span{border:1px solid #ffffff40;background:#ffffff12;border-radius:999px;padding:6px 13px;font-size:14px;color:white}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 15px}.sectionhead h2{font-size:27px;letter-spacing:-.04em}.muted{color:var(--soft);line-height:1.6}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.set{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;display:grid;gap:11px;text-align:left;color:var(--ink);width:100%;transition:box-shadow .2s,border-color .2s,transform .2s}.set:hover{border-color:#a399ec;box-shadow:0 8px 23px #24235813;transform:translateY(-2px)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.setno{color:var(--accent);background:var(--tint);border-radius:8px;padding:5px 8px;font-size:13px;font-weight:750}.status{color:var(--soft);font-size:13px;text-align:right}.status.active{color:#6543ac}.status.done{color:#176447}.set strong{line-height:1.4;font-size:17px;text-transform:capitalize}.set .action{color:var(--accent);font-size:14px;font-weight:750}.footer{padding:24px 0;color:var(--soft);font-size:14px;line-height:1.6}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;min-width:0}.examhead{z-index:2;position:sticky;top:0;background:#f6f7fcf5;padding:12px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.examtop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.timer{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:10px;font-weight:760;color:var(--dark);font-variant-numeric:tabular-nums;font-size:20px}.timer.urgent{color:#a52037;background:#fff0f3}.examgrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:18px;margin:18px auto 30px;align-items:start}.maincol{display:grid;gap:13px;min-width:0}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}.tabs{display:flex;flex-wrap:wrap;gap:7px}.btn{min-height:40px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:7px 12px;font-weight:650;font-size:14px}.btn:hover:not(:disabled){border-color:#8e81e0}.primary,.current{background:var(--accent);border-color:var(--accent);color:white}.quiet{border-color:transparent;background:transparent}.qhead{margin-bottom:12px}.qtitle{font-weight:690;font-size:19px;line-height:1.5;margin:0 0 14px}.choices{display:grid;gap:8px}.option{display:flex;align-items:center;gap:10px;text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--ink);line-height:1.45;width:100%}.option:hover{border-color:#8375df}.option.selected{background:var(--tint);border-color:var(--accent)}.letter{flex:none;display:grid;place-items:center;width:29px;height:29px;background:#f0f1f8;border-radius:7px;font-size:13px;font-weight:720}.selected .letter{background:var(--accent);color:white}.questionnav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.map{position:sticky;top:85px}.map summary,.review summary{cursor:pointer;font-weight:750}.numbers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.num{border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);min-height:32px;padding:0;font-size:12px}.num.answered{background:var(--tint);color:#3d30af}.num.flagged{border-color:#af6818;box-shadow:inset 0 -3px #efb25c}.num.here{outline:2px solid var(--accent);outline-offset:-2px;font-weight:800}.maphead{margin:10px 0 4px;color:var(--soft);font-size:13px}.legend{font-size:13px;color:var(--soft);margin:8px 0}.passage{line-height:1.65}.passage article+article{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}.passage h3{line-height:1.4;font-size:17px;margin-bottom:6px}.passage p{white-space:pre-line;overflow-wrap:anywhere}.blank{border-radius:4px;background:var(--tint);padding:2px 4px;color:#3d30af}.blank.here{background:var(--accent);color:white}.passage .eyebrow{margin-bottom:4px}
+.result{max-width:850px;margin:26px auto}.result>.panel{margin-bottom:13px}.score{font-size:57px;font-weight:800;letter-spacing:-.07em;color:var(--accent);line-height:1.1;margin:8px 0}.breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.breakdown div{border:1px solid var(--line);border-radius:9px;padding:9px;font-size:14px}.review details{border-top:1px solid var(--line);padding:12px 0}.review details p{margin:8px 0}.correct{color:#166242}.incorrect{color:#9b2330}.review .passage{background:var(--bg);padding:12px;border-radius:10px;margin:10px 0}
+dialog{width:min(480px,calc(100% - 30px));border:1px solid var(--line);border-radius:16px;padding:23px;color:var(--ink);box-shadow:0 20px 70px #14133355}dialog::backdrop{background:#1715398a}dialog p{margin:10px 0 18px}dialog form{display:flex;justify-content:flex-end;gap:8px}#warning{background:#fff3d6;padding:8px 15px;color:#624311;text-align:center}
+@media(max-width:1000px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.wrap{width:calc(100% - 28px)}.hero{margin-top:16px;padding:24px;min-height:220px}.top .wrap{min-height:59px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.set,.panel{padding:13px}.sectionhead{align-items:start;flex-direction:column;margin-top:22px}.examgrid{grid-template-columns:1fr;gap:10px}.map{position:static;grid-row:1}.numbers{grid-template-columns:repeat(10,minmax(0,1fr))}.examtop{gap:6px}.timer{font-size:17px;padding:7px}.questionnav .btn{padding:7px 9px}.section-name{font-size:12px}.hero:after{right:-270px}}@media(max-width:370px){.cards{gap:8px}.numbers{grid-template-columns:repeat(8,minmax(0,1fr))}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><button class="brand" data-action="home" aria-label="Reading Room — หน้าเลือกชุด"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15m0-15C9 3.5 5 3.5 2.8 5v13C6 16.5 9 17 12 20c3-3 6-3.5 9.2-2V5C19 3.5 15 3.5 12 5Z"/></svg></span>Reading Room</button><span class="section-name">TOEIC · Reading Practice</span></div></header>
+<div id="warning" hidden role="status"></div>
+<main id="app"></main>
+<dialog id="confirm"><h2 id="dialog-title"></h2><p id="dialog-copy" class="muted"></p><form method="dialog"><button class="btn" value="cancel" autofocus>ยกเลิก</button><button id="dialog-accept" class="btn primary" value="confirm">ยืนยัน</button></form></dialog>
+<script>
+const topics = [
+ "bicycle repair|Harbor Cycle|Riverside|repair technicians|bike lights",
+ "specialty coffee|Maple Roasters|Westfield|baristas|coffee filters",
+ "office furniture|Juniper Office|Brookdale|design consultants|desk lamps",
+ "flower delivery|Iris Express|Northbridge|florists|plant pots",
+ "local theater|Beacon Stage|Lakewood|stage managers|program booklets",
+ "language courses|Elm Language Center|Fairview|instructors|workbooks",
+ "outdoor equipment|Cedar Outfitters|Stonehaven|gear specialists|water bottles",
+ "digital printing|Pine Press|Greenfield|print operators|sample brochures",
+ "museum services|Quartz Museum|Hillcrest|gallery attendants|audio guides",
+ "bakery supplies|Willow Baking|Rosemont|baking assistants|mixing bowls",
+ "community gardening|Aster Gardens|Oakridge|garden coordinators|seed packets",
+ "custom framing|Silver Frame|Millbrook|framing specialists|display stands",
+ "technical training|Orchard Skills|Seabrook|course facilitators|reference cards",
+ "hotel services|Avenue Hotel|Ashford|guest service agents|luggage tags",
+ "music lessons|Tempo Studio|Brighton|music teachers|practice journals",
+ "pet care|Clover Pet Care|Woodford|care assistants|travel carriers",
+ "solar installations|Horizon Solar|Springdale|field engineers|inspection kits",
+ "ceramic design|Kiln Works|Bayside|studio assistants|ceramic tiles",
+ "sports facilities|Summit Fitness|Clearwater|fitness coaches|exercise mats",
+ "shipping services|Anchor Logistics|Newbridge|dispatch coordinators|packing labels",
+].map(x=>x.split("|"));
+
+const grammar = [
+ ["All orders for {item} must be packed ___ before the courier arrives.","carefully|careful|care|caring","An adverb modifies ‘be packed’."],
+ ["Please contact the {org} office ___ you need to reschedule your appointment.","if|so that|despite|during","‘If’ introduces a condition."],
+ ["The supply cabinet is ___ the reception desk and the staff entrance.","between|among|throughout|toward","‘Between’ locates the cabinet relative to two landmarks."],
+ ["Visitors to our {place} location ___ to sign in at reception.","are required|require|requiring|to require","The present passive expresses a requirement for visitors."],
+ ["Ms. Patel has supervised the {staff} ___ April.","since|for|during|while","‘Since’ introduces a starting point in time."],
+ ["The revised timetable is ___ on the staff portal.","available|avoidable|portable|comparable","‘Available’ means accessible or ready to use."],
+ ["Neither the receipt ___ the original order number was included with the returned {item}.","nor|or|and|but","The paired conjunction is ‘neither … nor’."],
+ ["The review panel will consider ___ proposals for improving {service}.","all|every|each|another","‘All’ can modify the plural noun ‘proposals’."],
+ ["Please send the invoice directly to the employee ___ placed the order for {item}.","who|whose|whom|which","‘Who’ is the subject of ‘placed’."],
+ ["The {place} office will reopen as soon as the repairs ___.","are completed|completing|will complete|to complete","A present-tense passive fits the future time clause."],
+ ["A ___ in demand for {item} prompted the buyer to order extra stock.","surge|margin|delay|shortage","A ‘surge in demand’ explains ordering extra stock."],
+ ["Each of the new {staff} ___ an access card on the first day.","receives|receive|receiving|to receive","The singular subject ‘each’ takes ‘receives’."],
+ ["The application must be received ___ 5 P.M. on Friday at the latest.","by|across|along|until","‘By’ marks the deadline."],
+ ["Attendance at the {org} briefing is optional. ___, all employees must read the notes afterward.","However|Similarly|Otherwise|For example","‘However’ contrasts optional attendance with required reading."],
+ ["The director thanked the {staff} for ___ quick response to the request.","their|theirs|them|they","The possessive determiner ‘their’ modifies ‘response’."],
+ ["We were unable to ___ the reservation because the booking number was missing.","verify|donate|publish|renew","‘Verify’ means confirm the booking against records."],
+ ["The {place} team has already ___ enough space for a second storage shelf.","cleared|clear|clearing|clears","The present perfect needs the past participle ‘cleared’."],
+ ["The price quoted for the {item} does not ___ the cost of delivery.","include|approve|persuade|attend","‘Include’ means count delivery as part of the price."],
+ ["The {staff} were asked ___ a list of equipment needed for the workshop.","to prepare|preparing|prepared|prepare","The construction is ‘be asked to do something’."],
+ ["{org} will replace any item ___ during shipment.","damaged|damaging|damages|damage","‘Damaged’ reduces the passive relative clause ‘that was damaged’."],
+ ["The alternative location is ___ accessible than the original venue.","more|most|much|very","‘Than’ calls for the comparative ‘more accessible’."],
+ ["Please do not remove any {item} ___ you have written approval.","unless|whereas|through|regarding","‘Unless’ introduces the exception to the instruction."],
+ ["The {service} pilot is expected to reduce waiting times ___.","significantly|significant|significance|signify","The adverb describes how much waiting times will fall."],
+ ["We need to find out ___ the {item} will arrive on Tuesday or Thursday.","whether|which|who|whose","‘Whether’ introduces the two possible delivery dates."],
+ ["The {org} manager will ___ the presentation with a brief overview of next year's plans.","begin|assign|remove|obtain","‘Begin with’ specifies the opening of the presentation."],
+ ["___ the heavy rain, all appointments at the {place} branch proceeded as scheduled.","Despite|Although|Because|Yet","‘Despite’ takes the noun phrase ‘the heavy rain’."],
+ ["The supplies listed on page two must be kept ___ from returned merchandise.","separate|separation|separates|separatedly","‘Keep something separate from’ describes the required state."],
+ ["Before ___ the packages, check that the labels show the correct {place} address.","sealing|seal|sealed|to seal","‘Before’ can introduce an -ing clause describing an earlier check."],
+ ["The {org} team is looking for a ___ way to track requests without buying additional software.","practical|previous|distant|temporary","‘Practical’ describes a workable solution under the stated constraint."],
+ ["The supervisor requested that every team member ___ the new {service} procedures before Monday.","review|reviews|reviewed|reviewing","A formal request can use the base form in the that-clause."],
+];
+
+const cloze = [
+ ["Staff email", "From: Facilities\nTo: {org} staff\nSubject: Entrance changes", "Beginning Monday, the main entrance at our {place} location will be closed for repairs. Please use the side entrance [31] the construction period. The security desk will be [32] moved to the second-floor lobby. [33] If you are expecting a shipment of {item}, please [34] the supplier of the temporary entrance.",
+  [["during|among|between|towards","‘During’ means throughout or within the stated period."],["temporarily|temporary|temporariness|temporaries","An adverb modifies ‘moved’."],["Staff ID cards will still work at the side entrance.|The shipment was returned last Thursday.|Our new catalog is now available online.|The supplier offers three payment plans.","The sentence clarifies access at the temporary entrance."],["notify|mention|discuss|explain","‘Notify someone of something’ means inform them."]]],
+ ["Public notice","{org} • Customer information","We are updating the online booking system for {service}. The service will be unavailable [35] 8 and 10 A.M. on Wednesday. All reservations made before the update will [36] valid. [37] Booking confirmations will be sent [38] after the system is restored.",
+  [["between|since|inside|without","‘Between’ pairs with ‘and’ to define a time interval."],["remain|keep|extend|hold","‘Remain valid’ means continue to be valid."],["For urgent requests during that period, please call our {place} office.|Our staff picnic will be held next month.|The parking permit applies only to weekends.|Instructions are available on the packaging.","This supplies an alternative while online booking is unavailable."],["automatically|automatic|automate|automation","The adverb modifies ‘will be sent’."]]],
+ ["Letter","From: Purchasing, {org}\nTo: Customer Accounts","Thank you for sending the quotation for {item}. Our budget committee reviewed it on Tuesday and has [39] the purchase. [40] Once we receive the revised document, we can [41] the order. Please use the billing address [42] on the attached form.",
+  [["approved|attended|introduced|recruited","A committee can approve a purchase after reviewing a quotation."],["Before we proceed, could you add the delivery fee to the quotation?|The shipment arrived several days ahead of schedule.|Our training room is being repainted this week.|We no longer have funds for this purchase.","The request explains why a revised quotation is needed."],["place|make out|take up|set off","‘Place the order’ means submit an order to the supplier."],["shown|shows|showing|show","‘Shown’ means ‘that is shown’ on the form."]]],
+ ["Internal memo","From: Training, {org}\nTo: All {staff}","We will hold a session on handling customer requests at the {place} office next Friday. The session is intended [43] employees who joined this quarter. [44] Participants should bring a laptop so that they can complete the exercises [45]. Please register before the deadline, [46] is noon on Wednesday.",
+  [["for|from|across|against","‘Intended for’ identifies the target audience."],["Other employees may attend if space is available.|The customer placed two orders yesterday.|The invoice must be filed in the basement.|Next Friday's delivery was sent last month.","This explains who else may attend the session."],["independently|independent|independence|depend","‘Independently’ describes how participants complete the exercises."],["which|who|where|what","‘Which’ refers to ‘the deadline’ in a nonrestrictive clause."]]],
+];
+
+const single = [
+ ["Notice","Reception relocated","Due to a floor renovation, reception at {org} will operate from the {place} training room until {day}. Guests should enter through the east doors, where a staff member can issue visitor badges.",
+  [["Why has reception moved?","A floor is being renovated.|A new branch is opening.|Staff are attending training.|The east doors are being replaced.","The notice directly attributes the move to floor renovation."],["Where can guests obtain a badge?","At the east doors|In the parking area|At the main entrance|At the loading dock","A staff member at the east doors issues badges."]]],
+ ["Advertisement","Weekend discovery session","Try {service} with {org} this Saturday at 10 A.M. The session costs {fee}, and materials are included. Reserve a place online by {day}; payment is collected at the event. Space is limited to twelve participants.",
+  [["When are participants expected to pay?","When they attend the session|When they book online|On the following day|Before the registration deadline","Payment is collected at the session."],["What is included in the fee?","Materials for the activity|A follow-up lesson|Lunch|Transportation","The advertisement explicitly includes materials."]]],
+ ["Invoice","Invoice correction","To: {org}\nThe delivery of {item} on {day} was billed twice. Credit note {ref} cancels the second charge. Keep the original invoice for your records and pay only the balance shown on the first invoice.",
+  [["Why was a credit note issued?","A delivery was charged twice.|Products arrived damaged.|Payment was late.|The wrong item was shipped.","The notice says the delivery was billed twice."],["What should the recipient retain?","The original invoice|The courier's route map|A revised price list|A new order form","The recipient is explicitly told to keep the original invoice."]]],
+ ["Chat","Team message thread","09:05 Nora: Can one of the {staff} cover the information desk at noon? I have a supplier call.\n09:07 Eli: I can do it until 12:45.\n09:09 Mei: I can come at 12:45 and stay until Nora returns.\n09:10 Nora: Thanks. The latest {service} brochures are in the blue folder.",
+  [["Why does Nora need help?","She has a call with a supplier.|She is delivering brochures.|She has lost a folder.|She needs to leave for lunch.","Nora mentions a supplier call."],["At 12:50, who is expected to be at the desk?","Mei|Eli|Nora|The supplier","Mei takes over from Eli at 12:45."],["What is in the blue folder?","Current brochures|Supplier invoices|Desk schedules|Visitor forms","Nora says the latest brochures are there."]]],
+ ["Article","A new way to get feedback","{org} tested a short questionnaire about {service} at its {place} branch. The old questionnaire had fourteen questions; the new one has five. In the first month, twice as many customers completed it. A text-message version will be considered next year.",
+  [["What was tested at the {place} branch?","A shorter questionnaire|A new payment device|A text-message campaign|A revised training course","The new questionnaire has five items instead of fourteen."],["What happened during the first month?","The number of completed questionnaires doubled.|The branch received fourteen complaints.|Customers stopped providing feedback.|The trial moved to a new branch.","The passage says twice as many customers completed it."],["What might be introduced next year?","A survey delivered by text|A new branch|A longer questionnaire|An annual customer fee","The article describes a possible text-message version."]]],
+ ["Email","A schedule adjustment","To: {org} team\nThe presentation on {service} will begin at {hour} on {day}. This is thirty minutes earlier than printed in the program. The venue is still Hall C. Please send your slides to Rina the previous afternoon so she can load them in advance.",
+  [["What has changed?","The presentation start time|The presentation room|The slide format|The subject of the presentation","The time is thirty minutes earlier than originally printed."],["Where will the presentation take place?","Hall C|The reception area|The {place} library|Rina's office","The message confirms Hall C."],["Why does Rina need the slides early?","To load them before the presentation|To translate them|To print them in the program|To send them to her clients","The final sentence explains why slides must be submitted early."]]],
+ ["Instructions","Returning demonstration supplies","Count the {item} before packing them in the original container. Write your name and booking reference on the return slip. If a container is damaged, obtain a replacement at the {org} counter. Return all containers to the service desk rather than the loading dock.",
+  [["What should be done first?","Count the supplies.|Fill in a return slip.|Find a new container.|Visit the loading dock.","The instructions begin with counting the items."],["What information goes on the return slip?","The booking reference and the user's name|The price and the supplier's name|The weight and return time|The counter number and staff initials","The second sentence lists both required details."],["Where should packed containers be left?","At the service desk|At the loading dock|At the reception entrance|With the supplier","The last sentence designates the service desk."]]],
+ ["Form","Equipment loan confirmation","Borrower: Dana Morris\nProvider: {org}\nEquipment: scanner and charger\nPickup: {day}, {hour}, {place} office\nDeposit: {fee}, refundable when both items are returned\nPickup requirements: show your booking email and a photo ID.",
+  [["What is Dana borrowing?","A scanner and its charger|A laptop and a cable|A projector and a remote|A printer and a label maker","The equipment field lists a scanner and charger."],["How can Dana recover the deposit?","Return both items.|Pay when making the booking.|Pick up earlier than scheduled.|Ask for a booking email.","The form makes the deposit conditional on returning both items."],["What must Dana show along with a booking email?","A photo ID|A paper receipt|A supplier badge|A bank statement","The pickup requirements include photo ID."]]],
+ ["Web page","Collection point guide","Orders of {item} placed by noon are usually ready the same day. [1] We send an email when an order is ready. [2] After receiving it, bring the order number to the {org} counter. [3] Orders are held for three business days. [4] Customers needing more time should call the counter before the third day.",
+  [["What is the page mainly about?","Collecting orders in person|Scheduling a home delivery|Designing a receipt|Paying a staff member","It gives steps and policies for order collection."],["What should a customer bring?","An order number|A deposit envelope|A cardboard box|A proof of address","Customers must bring their order number to the counter."],["What should a customer do to request a longer hold?","Call the counter.|Place a second order.|Visit the warehouse.|Reply to the initial receipt.","The final sentence directs customers to call."],["Where does the sentence ‘Please wait for this message before traveling to the store.’ best fit?","[2]|[1]|[3]|[4]","‘This message’ refers to the email immediately before [2]."]]],
+ ["Memo","Mentoring program update","{org} is pairing experienced {staff} with recent hires for six weeks. Each pair will meet for twenty minutes on {day} afternoons. The goals are to discuss customer questions and share effective ways of working. The first meeting takes place in person; later meetings may be held by video. Feedback will be collected at the end.",
+  [["Who will be paired with recent hires?","Experienced members of staff|Customers at the branch|Outside suppliers|Applicants for future jobs","The first sentence identifies experienced staff as mentors."],["How long will a regular meeting last?","Twenty minutes|Thirty minutes|One hour|Six hours","The memo specifies twenty-minute meetings."],["What is required for the first meeting?","Attendance in person|Written feedback|A customer interview|A video call","The memo requires an in-person first meeting."],["When will feedback be collected?","At the end of the program|Before pairs are formed|After every meeting|At the start of the first meeting","The final sentence sets the timing."]]],
+];
+
+grammar.push(
+ ["An inventory count showed that {org} had fewer {item} in stock ___ the software indicated.","than|then|as|so","‘Fewer … than’ compares two quantities."],
+ ["Please keep a copy of the confirmation number so that ___ can track your {item} shipment.","you|your|yourself|yours","The subject pronoun ‘you’ comes before the modal ‘can’."],
+ ["The {place} office will be closed on Friday in ___ of a local holiday.","observance|observation|observer|observed","‘In observance of’ means in recognition of an occasion."],
+ ["{org} is hiring a coordinator ___ responsibilities include training new {staff}.","whose|whom|who|which","‘Whose’ links the coordinator to the responsibilities."],
+ ["Applicants with experience in {service} will be given ___ over those without it.","priority|permission|guidance|access","‘Give priority over’ means consider one group before another."],
+ ["The courier promised that the {item} ___ by the time we open tomorrow.","would arrive|arriving|has arrived|arrive","‘Would arrive’ reports a future promise made in the past."],
+ ["You may borrow a charger ___ you return it to the {place} desk before closing.","provided that|even though|rather than|in addition to","‘Provided that’ introduces the condition for borrowing the charger."],
+ ["No final decision on the {place} lease has been made ___.","yet|ever|still|often","‘Yet’ is idiomatic at the end of this negative present perfect clause."],
+ ["Before the demonstration, we need to make sure all the {item} are ___ visible from the last row.","clearly|clarity|clear|clearing","‘Clearly’ modifies the adjective ‘visible’."],
+ ["During the inventory count, the {staff} are authorized to ___ products with missing labels from the sales floor.","remove|arrive|depart|expire","‘Remove’ takes a direct object and pairs with ‘from’."],
+ ["Of all the training sessions on {service}, yesterday’s attracted ___ participants.","the most|more than|as many|very much","‘Of all’ calls for a superlative."],
+ ["A representative from {org} will be on hand to answer questions ___ the new appointment policy.","regarding|unlike|beyond|beside","‘Regarding’ means concerning the policy."],
+ ["Some {staff} requested printed copies of the manual, while ___ preferred the digital edition.","others|another|each other|any other","‘Others’ can stand alone for other people in the group."],
+ ["The supplier sent the wrong {item}. ___, the packing slip did not include a contact number.","Furthermore|Nevertheless|Instead|Consequently","‘Furthermore’ adds a second independent problem."],
+ ["{org} will reimburse reasonable travel ___ for visits approved by a supervisor.","expenses|profits|earnings|discounts","‘Travel expenses’ are the costs of taking the trip."],
+ ["To prevent data loss, the {place} team makes a backup ___ shutting down the system each evening.","before|whereas|unless|alongside of","‘Before’ puts the backup ahead of the shutdown."],
+ ["The new counter at {org} is wide enough ___ two customers at once.","to accommodate|accommodated|accommodates|accommodating","‘Enough’ can be followed by a to-infinitive expressing capacity."],
+ ["{org} has decided to ___ its agreement for another year under the existing terms.","renew|refund|recover|relocate","‘Renew’ means extend the agreement into another term."],
+ ["Please ask one of the {staff} for assistance if several of the labels ___ difficult to read.","are|is|being|to be","The plural subject ‘several of the labels’ takes ‘are’."],
+ ["The {place} training room has ___ desks than seats, so some people will share a work surface.","fewer|less|fewest|little","Use ‘fewer’ with a plural count noun followed by ‘than’."],
+ ["The report explains how {org} can use customer comments ___ the quality of its services.","to improve|improved|improves|improvement","The to-infinitive expresses the purpose of using the comments."],
+ ["The {staff} must record the quantity received and note any ___ between the order and the shipment.","differences|destinations|directions|distractions","‘Differences between’ refers to discrepancies between two records."],
+ ["Our new catalog features {item} ___ are manufactured from recycled materials.","that|where|whose|what","‘That’ is the subject of the relative clause modifying the items."],
+ ["If your appointment at {org} needs to be changed, please let us know at ___ twenty-four hours in advance.","least|less|little|last","‘At least’ gives the minimum amount of notice."],
+ ["The {place} committee met twice before ___ a final recommendation.","issuing|issued|issue|issues","The time preposition ‘before’ is followed by an -ing form here."],
+ ["Due to a brief power interruption, some {org} employees were ___ unable to access their accounts.","temporarily|previous|gradual|permanent","The interruption was brief, so the inability was temporary; an adverb modifies ‘unable’."],
+ ["Anyone interested in {service} should register early, ___ the first session usually fills quickly.","because|although|unless|wherever","‘Because’ supplies the reason for registering early."],
+ ["Orders from the {place} office must be entered ___ into the purchasing system.","directly|direct|direction|directness","‘Directly’ describes how orders are entered."],
+ ["The {staff} heard about the policy change ___ a message from the branch manager.","through|beneath|beyond|toward","‘Through’ identifies the channel by which they learned about the change."],
+ ["The sales team had to ___ its weekly target after discovering an error in the {org} forecast.","revise|attract|permit|lend","‘Revise’ means change a target in light of corrected information."]
+);
+
+const multi = [
+ [["Event listing|{org} open house|Join us at our {place} branch on {day} at {hour} for a demonstration of {service}. Reservations are free and cover the demonstration only. Optional tours can be booked at the welcome desk. Bicycles may be left behind the building.","Email|A question about my reservation|Hello, I booked two seats at the open house. My colleague cannot come, but I will still attend. Please release the other seat. I will be arriving by bicycle and would like to take a tour if one is available. — Jules Reed"],
+  [["What is the main purpose of the event listing?","To invite people to a demonstration|To recruit tour guides|To advertise bicycles|To announce a move","The listing invites visitors to observe a demonstration."],["How many people does Jules originally book for?","Two|One|Three|Four","Jules says two seats were booked."],["Where can Jules leave the bicycle?","Behind the building|Across from the branch|Beside the reception desk|In the tour room","The listing designates the area behind the building."],["What should Jules do to arrange the additional activity mentioned in the email?","Ask at the welcome desk.|Make another demonstration reservation.|Call the original guest.|Pay online for a tour.","The additional activity is the tour, which is booked at the desk."],["Why did Jules write to {org}?","To give up one reserved place|To move both bookings to a different day|To make a complaint about fees|To find out when the branch opens","Jules asks staff to release the colleague’s seat."]]],
+ [["Purchase order|Order {ref}|Buyer: {org}\nDestination: {place} branch\nItem: {item}\nRequested quantity: {qty}\nRequired by: {day} at {hour}\nIf items are delayed, contact Purchasing before dispatch.","Supplier email|Update on order {ref}|We can send {half} units in time for your original deadline. Our next shipment from the manufacturer arrives two business days later, after which we can send the balance. Please tell us whether to send the available units now or wait and send everything together. The original unit price still applies."],
+  [["What does the buyer need by {day}?","{item}|An updated catalog|A manufacturer contract|A new purchase form","The item field identifies the goods due by the deadline."],["How many units can the supplier deliver by the deadline?","{half}|{qty}|{extra}|{few}","The email specifies how many can be sent in time."],["Where should the goods be delivered?","The {place} branch|The manufacturer's warehouse|The supplier's office|The buyer's training room","The purchase order names the destination."],["Why did the supplier contact Purchasing?","It could fulfill only part of the order on time.|It wanted to increase the unit price.|The buyer had canceled the order.|The delivery location had changed.","The supplier followed the delay instruction because stock covers only part of the order."],["Which decision does the supplier ask the buyer to make?","Whether to accept two shipments|Whether to use another supplier|Whether to revise the unit price|Whether to change the product","The buyer is offered partial dispatch now or one later shipment."]]],
+ [["Training calendar|{org} staff development|Morning: Customer inquiries, Room {room}.\nAfternoon: Inventory records, Room 2.\nBring a laptop to the inventory workshop. Registration closes on {day}.","Staff email|Enrollment confirmation|Kay, we have reserved a seat for you in the afternoon workshop at the {place} branch. Lunch is available nearby, but the workshop fee does not cover it. Please arrive ten minutes before class begins.","Notice|Room change|At the {place} branch, Room 2 will be closed on training day for an electrical inspection. All activities originally scheduled there will move to Room 5. The start times are unchanged."],
+  [["Which subject will Kay study?","Inventory records|Customer inquiries|Electrical inspections|Budget planning","The confirmation names the afternoon workshop; the calendar identifies its subject."],["Where should Kay go for class?","Room 5|Room 2|Room {room}|The lunch area","The calendar assigns Room 2, and the notice moves its activities to Room 5."],["What should Kay bring?","A laptop|Printed lunch vouchers|A copy of the room notice|An inventory scanner","The calendar asks inventory attendees to bring laptops."],["What does the enrollment email say about lunch?","Kay must pay separately.|The fee covers it.|It will be served inside the workshop room.|It must be reserved by {day}.","The email says lunch is excluded from the fee."],["Why was the afternoon room changed?","An electrical inspection is scheduled.|More people registered than expected.|The schedule is starting early.|Kay requested a different room.","The notice gives an electrical inspection as the reason."]]],
+ [["Service policy|Returns at {org}|Unused {item} may be returned within fourteen days with the receipt. Online orders must be taken to a service counter, where refunds go to the original payment method. A receipt copy may be requested by email.","Customer email|Receipt copy for {ref}|I ordered {item} online for our {place} office six days ago. We have not used them and no longer need them. Could you send a copy of the receipt? I paid by company card. — Sam Lee","Staff reply|Re: Receipt copy for {ref}|The receipt is attached. Our usual {place} counter is closed on {day} for staff training. The Central Avenue counter will be open that day from 9 A.M. until noon."],
+  [["Why did Sam contact {org}?","To request a receipt copy|To change a delivery address|To buy more items|To inquire about card fees","Sam asks for a copy of the receipt."],["Which fact supports Sam’s eligibility for a refund?","The items have not been used.|The items were paid for in cash.|The items were bought more than fourteen days ago.|The items are defective.","The policy requires the items to be unused."],["How should Sam receive the refund?","On the company card|As cash|By check|As store credit","The policy refunds the original payment method, which was a company card."],["Where should Sam go if returning the items on {day}?","The Central Avenue counter|The regular {place} counter|The shipping warehouse|The company's main office","The reply identifies the open counter that day."],["Why will the usual service location be unavailable?","Employees will be in training.|Equipment is being replaced.|The lease has expired.|A local event is taking place.","The reply attributes the closure to staff training."]]],
+ [["Announcement|Community fair staffing|{org} will introduce visitors to {service} at the {place} fair on {day}. Volunteers can join the early setup crew or the afternoon information crew. Send your preference to Lia by email.","Volunteer message|Availability for the fair|Lia, I have an appointment that morning, so please put me on the information crew. I can bring a folding display board. — Morgan","Organizer reply|Fair details for Morgan|Thanks for helping. Your crew reports at {hour} to Gate B. Please bring the board you mentioned. We will provide signs, so you do not need to print any. A drink voucher will be issued when you check in."],
+  [["Why is {org} participating in the fair?","To introduce visitors to {service}|To sell tickets for the next fair|To recruit full-time managers|To conduct staff interviews","The announcement states what the organization will introduce."],["Why does Morgan choose the afternoon crew?","Morgan has a morning appointment.|Morgan is working at another booth.|Morgan must print signs first.|Morgan is waiting for a voucher.","The volunteer email mentions a morning appointment."],["What is Morgan expected to bring?","A folding display board|Printed signs|An appointment card|Drink vouchers","The organizer asks for the board offered in the earlier email."],["Where should Morgan report?","Gate B|The {org} office|The main stage|Gate A","The organizer’s reply specifies Gate B."],["When should Morgan receive a voucher?","At check-in|When emailing Lia|After returning the board|When the fair closes","The reply says vouchers are issued at check-in."]]],
+];
+
+const partInfo = [
+ {part:5,start:0,end:30,name:"Incomplete Sentences", directions:"Choose the word or phrase that best completes each sentence."},
+ {part:6,start:30,end:46,name:"Text Completion", directions:"Read the text and choose the word, phrase, or sentence that best fills each blank."},
+ {part:7,start:46,end:100,name:"Reading Comprehension", directions:"Read the passage or group of passages and choose the best answer to each question."},
+];
+
+function makeExam(set) {
+ const [service, org, place, staff, item] = topics[set];
+ const day = ["Monday","Tuesday","Wednesday","Thursday","Friday"][set % 5];
+ const hour = ["9:30 A.M.","10:30 A.M.","11:15 A.M.","1:15 P.M.","2:30 P.M."][set % 5];
+ const qty = 24 + 2 * set;
+ const values = {service,org,place,staff,item,day,hour,qty,half:qty/2,extra:qty+4,few:qty/2-4,fee:"$"+(18+set),ref:"PO-"+(4301+set),room:["1","3","4","6"][set%4]};
+ const fill = text => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+ const questions = [];
+ let seed = (set + 1) * 1064951;
+ function random(max) {
+   seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+   return Math.floor(seed / 4294967296 * max);
+ }
+ function add(part, prompt, choices, explanation, group = null) {
+   const options = fill(choices).split("|");
+   const correct = options[0];
+   for (let i = options.length-1; i>0; i--) {
+     const j = random(i+1);
+     [options[i],options[j]] = [options[j],options[i]];
+   }
+   questions.push({number:101+questions.length,part,prompt:fill(prompt),options,answer:options.indexOf(correct),explanation:fill(explanation),group});
+ }
+ function groupOf(docs, count) {
+   return {docs: docs.map(doc=>doc.map(fill)),first:101+questions.length,last:100+questions.length+count};
+ }
+ for(let index=0;index<30;index++){
+   const [prompt,choices,explanation] = grammar[(index*7+set*13)%grammar.length];
+   const contextualPrompt = /\{\w+\}/.test(prompt) ? prompt : "{org} — " + prompt;
+   add(5,contextualPrompt,choices,explanation);
+ }
+ cloze.forEach((_, index)=>{
+   const [type,title,body,items] = cloze[(index+set)%4];
+   const first = 101+questions.length;
+   const group = groupOf([[type,title,body.replace(/\[\d+\]/g, (_match, offset)=>"["+ (first+(body.slice(0,offset).match(/\[\d+\]/g)||[]).length) +"]")]],4);
+   items.forEach(([choices,explanation],i)=>add(6,"Choose the best completion for blank ["+(first+i)+"].",choices,explanation,group));
+ });
+ function addReading(docs, items) {
+   const group = groupOf(docs,items.length);
+   items.forEach(([prompt,choices,explanation])=>add(7,prompt,choices,explanation,group));
+ }
+ single.forEach((_,index)=>{
+   const [type,title,body,items] = single[(index+set)%single.length];
+   addReading([[type,title,body]],items);
+ });
+ multi.forEach(([docs,items])=>addReading(docs.map(doc=>doc.split("|")),items));
+ return questions;
+}
+
+const duration = 75 * 60 * 1000;
+const storageKey = "reading-room.attempts.v1";
+const alpha = "ABCD";
+const app = document.querySelector("#app");
+const dialog = document.querySelector("#confirm");
+const parts = partInfo.map(({part})=>part);
+const number = i => String(i+1).padStart(2,"0");
+let attempts = {};
+let active = null;
+let screen = "home";
+let questions = [];
+let reviewFilter = "all";
+let mapOpen = !matchMedia("(max-width:720px)").matches;
+try { attempts = JSON.parse(localStorage.getItem(storageKey)) || {}; }
+catch { storageWarning(); }
+
+function storageWarning() {
+ const warning = document.querySelector("#warning");
+ warning.hidden = false;
+ warning.textContent = "เบราว์เซอร์บล็อกการบันทึกอัตโนมัติ หากปิดหรือรีเฟรชหน้าอาจเสียคำตอบ";
+}
+function save(set) {
+ try {
+   const latest = JSON.parse(localStorage.getItem(storageKey)) || {};
+   localStorage.setItem(storageKey,JSON.stringify({...latest,[set]:attempts[set]}));
+ } catch { storageWarning(); }
+}
+function createAttempt(now) {
+ return {deadline:now+duration,position:0,answers:Array(100).fill(null),flags:Array(100).fill(false),outcome:null};
+}
+function score(bank, attempt) {
+ return {correct:bank.filter((q,i)=>q.answer===attempt.answers[i]).length, answered:attempt.answers.filter(a=>a!==null).length};
+}
+function expire(set, now=Date.now()) {
+ const attempt = attempts[set];
+ if (!attempt || attempt.outcome || now < attempt.deadline) return false;
+ attempt.outcome = "expired";
+ save(set);
+ return true;
+}
+function e(value) {
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function button(label,action,classes="",data="",disabled=false) {
+ return '<button type="button" class="btn '+classes+'" data-action="'+action+'" '+data+(disabled?' disabled':'')+'>'+label+'</button>';
+}
+function renderHome() {
+ Object.keys(attempts).forEach(set=>expire(set));
+ app.innerHTML = '<div class="wrap"><section class="hero"><div><div class="eyebrow">TOEIC Reading Practice</div><h1>Reading Room</h1><p>ฝึกอ่านภาษาอังกฤษในสถานการณ์ทำงาน พร้อมจับเวลาและดูเฉลยทุกข้อ</p><div class="signals"><span>20 ชุดฝึก</span><span>100 ข้อต่อชุด</span><span>75 นาที</span></div></div></section>'+
+ '<div class="sectionhead"><h2>เลือกชุดข้อสอบ</h2><span class="muted">Part 5 · 30 ข้อ &nbsp; Part 6 · 16 ข้อ &nbsp; Part 7 · 54 ข้อ</span></div>'+
+ '<section class="cards" aria-label="ชุดข้อสอบ">'+topics.map(([topic],i)=>{
+   const a = attempts[i];
+   const result = a?.outcome ? score(makeExam(i),a) : null;
+   const label = result ? "ดูผลสอบ" : a ? "ทำต่อ" : "เริ่มทำข้อสอบ";
+   return '<button type="button" class="set" data-action="open" data-value="'+i+'"><span class="row"><span class="setno">SET '+number(i)+'</span><span class="status '+(result?'done':a?'active':'')+'">'+(result?result.correct+'/100 คะแนน':a?'กำลังทำ':'ยังไม่เริ่ม')+'</span></span><strong lang="en">'+e(topic)+'</strong><span class="action">'+label+'</span></button>';
+ }).join("")+'</section><p class="footer">แบบฝึกภาษาอังกฤษแต่งใหม่สำหรับฝึกด้วยตนเอง · ระบบบันทึกคำตอบในเบราว์เซอร์นี้</p></div>';
+}
+function passage(group, current) {
+ if (!group) return "";
+ return '<section class="passage panel" lang="en" aria-label="Reading passages"><div class="eyebrow">Questions '+group.first+'–'+group.last+'</div>'+
+ group.docs.map(([type,title,body])=>'<article><div class="eyebrow">'+e(type)+'</div><h3>'+e(title)+'</h3><p>'+e(body).replace(/\[(\d{3})\]/g,(all,n)=>'<strong class="blank '+(Number(n)===current?'here':'')+'">'+all+'</strong>')+'</p></article>').join("")+'</section>';
+}
+function renderExam() {
+ const a = attempts[active], i = a.position, q = questions[i], details = partInfo.find(p=>p.part===q.part);
+ app.innerHTML = '<div class="examhead"><div class="wrap examtop"><div>'+button("ทุกชุด","home","quiet")+' <strong>Set '+number(active)+'</strong></div><div class="timer" aria-label="เวลาที่เหลือ"><span aria-hidden="true">◷</span><span id="clock"></span></div>'+
+ button("ส่งข้อสอบ","submit","primary")+'</div></div><div class="wrap examgrid"><div class="maincol"><nav class="tabs" aria-label="เลือกพาร์ต">'+partInfo.map(p=>button("Part "+p.part,"jump",p.part===q.part?"current":"","data-value="+p.start+(p.part===q.part?' aria-current="true"':''))).join("")+'</nav><p class="muted" lang="en"><strong>'+details.name+'</strong> · '+details.directions+'</p>'+
+ '<div class="'+(q.group?"split":"")+'">'+passage(q.group,q.number)+'<section class="panel" aria-label="คำถาม"><div class="row qhead"><span class="eyebrow">Question '+q.number+'</span>'+button(a.flags[i]?"⚑ ติดธงแล้ว":"⚐ ติดธง","flag",a.flags[i]?"current":"","aria-pressed="+a.flags[i])+'</div>'+
+ '<h2 class="qtitle" id="question-title" tabindex="-1" lang="en">'+e(q.prompt)+'</h2><div class="choices" lang="en" aria-label="Answer choices">'+q.options.map((choice,index)=>'<button type="button" class="option '+(a.answers[i]===index?'selected':'')+'" data-choice="'+index+'" aria-pressed="'+(a.answers[i]===index)+'"><span class="letter">'+alpha[index]+'</span>'+e(choice)+'</button>').join("")+'</div>'+
+ '<div class="questionnav">'+button("ข้อก่อนหน้า","jump","","data-value="+(i-1),i===0)+button("ล้างคำตอบ","clear","quiet","",a.answers[i]===null)+button("ข้อถัดไป","jump","primary","data-value="+(i+1),i===99)+'</div></section></div></div>'+
+ '<details id="map" class="panel map" '+(mapOpen?'open':'')+'><summary>แผนผังข้อสอบ · '+a.answers.filter(x=>x!==null).length+'/100</summary><p class="legend">สีม่วง = ตอบแล้ว · ขีดส้ม = ติดธง</p>'+partInfo.map(p=>'<div class="maphead">Part '+p.part+'</div><div class="numbers">'+questions.slice(p.start,p.end).map((item,j)=>{
+   const n=p.start+j;
+   return '<button type="button" class="num '+(a.answers[n]!==null?'answered ':'')+(a.flags[n]?'flagged ':'')+(n===i?'here':'')+'" data-action="jump" data-value="'+n+'" '+(n===i?'aria-current="step" ':'')+'aria-label="ข้อ '+item.number+(a.answers[n]!==null?' ตอบแล้ว':' ยังไม่ตอบ')+(a.flags[n]?' ติดธง':'')+'">'+item.number+'</button>';
+ }).join("")+'</div>').join("")+'</details></div>';
+ document.querySelector("#map").addEventListener("toggle",event=>{mapOpen=event.currentTarget.open;});
+ tick();
+}
+function renderResult() {
+ const a = attempts[active], result = score(questions,a);
+ const matches = (q,i)=>reviewFilter==="all" || (reviewFilter==="missed" && a.answers[i]!==q.answer) || (reviewFilter==="flagged" && a.flags[i]);
+ app.innerHTML = '<div class="wrap"><div class="result"><section class="panel"><div class="row"><div class="eyebrow">Set '+number(active)+' · Score report</div>'+button("ทุกชุด","home","quiet")+'</div>'+
+ '<h2>'+(a.outcome==="expired"?"หมดเวลา ระบบส่งข้อสอบแล้ว":"ส่งข้อสอบแล้ว")+'</h2><div class="score">'+result.correct+'<small style="font-size:.4em"> / 100</small></div>'+
+ '<p class="muted">คะแนนดิบ · ตอบ '+result.answered+' ข้อ · เว้น '+(100-result.answered)+' ข้อ</p><div class="breakdown">'+partInfo.map(p=>'<div>Part '+p.part+'<br><strong>'+questions.slice(p.start,p.end).filter((q,i)=>q.answer===a.answers[p.start+i]).length+' / '+(p.end-p.start)+'</strong></div>').join("")+'</div>'+
+ button("ทำชุดนี้อีกครั้ง","restart")+'</section><section class="panel review"><div class="sectionhead" style="margin-top:0"><h2>เฉลยและคำอธิบาย</h2><div class="tabs">'+[["all","ทุกข้อ"],["missed","ผิด / เว้น"],["flagged","ติดธง"]].map(([key,label])=>button(label,"filter",key===reviewFilter?"current":"","data-value="+key+" aria-pressed="+(key===reviewFilter))).join("")+'</div></div>'+
+ (questions.map((q,i)=>{
+   if(!matches(q,i)) return "";
+   const selected=a.answers[i], correct=selected===q.answer;
+   return '<details><summary><span class="'+(correct?'correct':'incorrect')+'">'+q.number+' · '+(correct?'ถูก':selected===null?'เว้น':'ผิด')+'</span>'+(a.flags[i]?' · ⚑':'')+' <span lang="en">'+e(q.prompt)+'</span></summary>'+
+   passage(q.group,q.number)+'<p>คำตอบของคุณ · <span lang="en">'+(selected===null?'—':alpha[selected]+'. '+e(q.options[selected]))+'</span></p>'+
+   '<p class="correct">เฉลย · <strong lang="en">'+alpha[q.answer]+'. '+e(q.options[q.answer])+'</strong></p><p lang="en" class="muted">'+e(q.explanation)+'</p></details>';
+ }).join("")||'<p class="muted">ไม่มีข้อในตัวกรองนี้</p>')+'</section></div></div>';
+}
+function render() {
+ if(screen==="home") renderHome();
+ else if(screen==="exam") renderExam();
+ else renderResult();
+}
+function finish(outcome) {
+ const a=attempts[active];
+ if(!a.outcome) {
+   a.outcome=outcome;
+   save(active);
+ }
+ if(dialog.open) dialog.close();
+ reviewFilter="all";
+ screen="result";
+ render();
+ window.scrollTo(0,0);
+}
+function tick() {
+ if(screen!=="exam") return;
+ const now=Date.now(), a=attempts[active];
+ const remaining=Math.max(0,Math.ceil((a.deadline-now)/1000));
+ if(remaining===0 || a.outcome) return finish(a.outcome || "expired");
+ const clock=document.querySelector("#clock");
+ clock.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+ clock.parentElement.classList.toggle("urgent",remaining<=300);
+}
+function ask(title,copy,label,accept) {
+ document.querySelector("#dialog-title").textContent=title;
+ document.querySelector("#dialog-copy").textContent=copy;
+ document.querySelector("#dialog-accept").textContent=label;
+ dialog.returnValue="";
+ dialog.onclose=()=>{if(dialog.returnValue==="confirm") accept();};
+ dialog.showModal();
+}
+function openSet(set, fresh=false) {
+ active=set;
+ questions=makeExam(set);
+ if(fresh || !attempts[set]) {attempts[set]=createAttempt(Date.now());save(set);}
+ expire(set);
+ reviewFilter="all";
+ screen=attempts[set].outcome?"result":"exam";
+ render();
+ window.scrollTo(0,0);
+}
+function canEdit() {
+ if(screen!=="exam") return false;
+ tick();
+ return screen==="exam";
+}
+function restoreFocus(selector) {
+ document.querySelector(selector)?.focus({preventScroll:true});
+}
+document.addEventListener("click",event=>{
+ const target=event.target.closest("button[data-action],button[data-choice]");
+ if(!target) return;
+ const {action,value,choice}=target.dataset;
+ if(action==="home") {
+   screen="home";render();window.scrollTo(0,0);return;
+ }
+ if(action==="open") {
+   const set=Number(value);
+   if(attempts[set]) openSet(set);
+   else ask("เริ่ม Set "+number(set)+"?","ระบบจะเริ่มจับเวลา 75 นาทีทันที เวลาเดินต่อเมื่อออกจากหน้า และส่งข้อสอบอัตโนมัติเมื่อหมดเวลา","เริ่มจับเวลา",()=>openSet(set));
+   return;
+ }
+ if(action==="restart") {
+   const set=active;
+   ask("เริ่มทำชุดนี้ใหม่?","ผลสอบเดิมของชุดนี้จะถูกแทนที่ และระบบจะเริ่มจับเวลา 75 นาที","เริ่มใหม่",()=>openSet(set,true));return;
+ }
+ if(action==="filter") {
+   reviewFilter=value;renderResult();restoreFocus('[data-action="filter"][data-value="'+value+'"]');return;
+ }
+ if(!canEdit()) return;
+ const a=attempts[active], index=a.position;
+ if(action==="submit") {
+   const unanswered=a.answers.filter(x=>x===null).length;
+   ask("ส่งข้อสอบตอนนี้?",(unanswered?"ยังไม่ได้ตอบ "+unanswered+" ข้อ · ":"")+"หลังส่งแล้วจะเห็นคะแนนและเฉลย","ส่งข้อสอบ",()=>{if(canEdit()) finish("submitted");});
+   return;
+ }
+ if(action==="jump") {
+   const next=Number(value);
+   if(!Number.isInteger(next)||next<0||next>99) return;
+   a.position=next;
+ } else if(action==="clear") a.answers[index]=null;
+ else if(action==="flag") a.flags[index]=!a.flags[index];
+ else if(choice!==undefined) a.answers[index]=Number(choice);
+ else return;
+ save(active);
+ renderExam();
+ if(action==="jump") {window.scrollTo(0,0);restoreFocus("#question-title");}
+ else if(action==="flag") restoreFocus('[data-action="flag"]');
+ else if(choice!==undefined) restoreFocus('[data-choice="'+choice+'"]');
+});
+window.addEventListener("storage",event=>{
+ if(event.key!==storageKey) return;
+ try {attempts=JSON.parse(event.newValue)||{};} catch {return;}
+ if(active!==null && !attempts[active]) screen="home";
+ else if(screen==="exam" && attempts[active].outcome) screen="result";
+ else if(screen==="result" && !attempts[active].outcome) screen="exam";
+ render();
+});
+document.addEventListener("visibilitychange",tick);
+setInterval(()=>{
+ if(screen==="home") {
+   const changed=Object.keys(attempts).map(set=>expire(set)).some(Boolean);
+   if(changed) renderHome();
+ } else tick();
+},250);
+render();
+
+</script>
+</body>
+</html>
